@@ -1,0 +1,17 @@
+[
+  {
+    "date": "2026-12-15",
+    "updated_at": "2026-12-15T12:10:56Z",
+    "is_baseline": true,
+    "added": [],
+    "removed": [],
+    "date_changes": [],
+    "newly_retired": [],
+    "stats": {
+      "added_count": 0,
+      "removed_count": 0,
+      "date_changes_count": 0,
+      "newly_retired_count": 0
+    }
+  }
+]

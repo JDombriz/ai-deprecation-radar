@@ -1,0 +1,253 @@
+{
+  "official_docs": {
+    "openai": "https://platform.openai.com/docs/deprecations",
+    "anthropic": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations",
+    "google": "https://ai.google.dev/gemini-api/docs/deprecations",
+    "vertex": "https://cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions",
+    "bedrock": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html",
+    "azure": "https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/model-retirements",
+    "mistral": "https://docs.mistral.ai/getting-started/models/models_overview/",
+    "cohere": "https://docs.cohere.com/docs/deprecations",
+    "deepseek": "https://api-docs.deepseek.com/",
+    "qwen": "https://help.aliyun.com/zh/model-studio/models",
+    "openrouter": "https://openrouter.ai/models"
+  },
+  "replacements": [
+    {
+      "pattern": "gpt-4o-mini",
+      "replacement": "gpt-4.1-mini / gpt-5-mini",
+      "note_en": "Drop-in replacement with lower latency and improved instruction following.",
+      "note_es": "Sustituto directo con menor latencia y mejor seguimiento de instrucciones."
+    },
+    {
+      "pattern": "gpt-4o",
+      "replacement": "gpt-4.1 / gpt-5",
+      "note_en": "Migrate multimodal and chat workloads to gpt-4.1 or gpt-5 family; verify structured output schemas.",
+      "note_es": "Migra cargas multimodales y de chat a gpt-4.1 o familia gpt-5; valida esquemas de salida estructurada."
+    },
+    {
+      "pattern": "gpt-4.1-nano",
+      "replacement": "gpt-5-nano",
+      "note_en": "Next-generation ultra-low-cost tier for classification and routing.",
+      "note_es": "Nueva generación ultracompacta para clasificación y enrutado."
+    },
+    {
+      "pattern": "gpt-4.1-mini",
+      "replacement": "gpt-5-mini",
+      "note_en": "Next-generation balanced mini model.",
+      "note_es": "Modelo mini equilibrado de nueva generación."
+    },
+    {
+      "pattern": "gpt-4.1",
+      "replacement": "gpt-5",
+      "note_en": "Upgrade to gpt-5; review system prompt verbosity and reasoning effort settings.",
+      "note_es": "Actualiza a gpt-5; revisa la verbosidad del system prompt y el nivel de razonamiento."
+    },
+    {
+      "pattern": "gpt-4-turbo",
+      "replacement": "gpt-4.1 / gpt-5",
+      "note_en": "Legacy GPT-4 Turbo snapshot; migrate to gpt-4.1 or gpt-5 for lower cost and larger context.",
+      "note_es": "Versión heredada GPT-4 Turbo; migra a gpt-4.1 o gpt-5 para menor coste y mayor contexto."
+    },
+    {
+      "pattern": "gpt-3.5",
+      "replacement": "gpt-4.1-mini / gpt-5-nano",
+      "note_en": "Legacy GPT-3.5 line; migrate to mini/nano tiers for better accuracy at lower price.",
+      "note_es": "Línea heredada GPT-3.5; migra a gamas mini/nano para mayor precisión y menor coste."
+    },
+    {
+      "pattern": "o1",
+      "replacement": "o3 / gpt-5",
+      "note_en": "First-gen reasoning model; migrate to newer reasoning or unified gpt-5 models.",
+      "note_es": "Modelo de razonamiento de primera generación; migra a modelos de razonamiento actuales o gpt-5."
+    },
+    {
+      "pattern": "o3-mini",
+      "replacement": "o4-mini / gpt-5-mini",
+      "note_en": "Compact reasoning successor with faster throughput.",
+      "note_es": "Sucesor compacto de razonamiento con mayor rendimiento."
+    },
+    {
+      "pattern": "o3",
+      "replacement": "o3-pro / gpt-5",
+      "note_en": "Check reasoning effort parameter compatibility when migrating.",
+      "note_es": "Comprueba la compatibilidad del parámetro reasoning effort al migrar."
+    },
+    {
+      "pattern": "claude-3-5-sonnet",
+      "replacement": "claude-sonnet-4-5",
+      "note_en": "Direct upgrade in the Sonnet line; check tool-use and extended thinking options.",
+      "note_es": "Actualización directa de la línea Sonnet; revisa tool-use y opciones de pensamiento extendido."
+    },
+    {
+      "pattern": "claude-3-7-sonnet",
+      "replacement": "claude-sonnet-4-5",
+      "note_en": "Upgrade to current Sonnet 4.x release; note Bedrock/Vertex extended retirement windows.",
+      "note_es": "Actualiza a la versión Sonnet 4.x vigente; ten en cuenta las ventanas extendidas en Bedrock/Vertex."
+    },
+    {
+      "pattern": "claude-3-5-haiku",
+      "replacement": "claude-haiku-4-5",
+      "note_en": "Fast, low-cost Haiku successor.",
+      "note_es": "Sucesor Haiku rápido y de bajo coste."
+    },
+    {
+      "pattern": "claude-3-opus",
+      "replacement": "claude-opus-4-5",
+      "note_en": "Migrate heavyweight reasoning and agent tasks to Claude Opus 4.x.",
+      "note_es": "Migra tareas de razonamiento profundo y agentes a Claude Opus 4.x."
+    },
+    {
+      "pattern": "claude-sonnet-4-5",
+      "replacement": "claude-sonnet-4-6 / claude-sonnet-5",
+      "note_en": "Verify snapshot ID pinning across Anthropic direct API, AWS Bedrock, and Google Vertex AI.",
+      "note_es": "Verifica el identificador de snapshot entre API directa, AWS Bedrock y Google Vertex AI."
+    },
+    {
+      "pattern": "gemini-1.5",
+      "replacement": "gemini-2.5-flash / gemini-3-flash",
+      "note_en": "Legacy 1.5 generation; migrate to current Gemini Flash/Pro series.",
+      "note_es": "Generación 1.5 heredada; migra a la serie Gemini Flash/Pro vigente."
+    },
+    {
+      "pattern": "gemini-2.0",
+      "replacement": "gemini-2.5-flash / gemini-3-flash",
+      "note_en": "Migrate Gemini 2.0 endpoints to current Gemini Flash/Pro models.",
+      "note_es": "Migra endpoints Gemini 2.0 a los modelos Gemini Flash/Pro actuales."
+    },
+    {
+      "pattern": "gemini-2.5-flash-lite",
+      "replacement": "gemini-3-flash / gemini-4-hydrogen",
+      "note_en": "Ultra-lightweight successor in the Gemini Flash/Hydrogen line.",
+      "note_es": "Sucesor ultraligero en la línea Gemini Flash/Hydrogen."
+    },
+    {
+      "pattern": "gemini-2.5",
+      "replacement": "gemini-3-pro / gemini-4-neon",
+      "note_en": "Check thinking budget and structured output behavior on newer Gemini releases.",
+      "note_es": "Revisa el presupuesto de pensamiento y salida estructurada en las nuevas versiones Gemini."
+    },
+    {
+      "pattern": "codestral",
+      "replacement": "codestral-latest / devstral-latest",
+      "note_en": "Point to the latest Codestral or Devstral release for code completion and agentic coding.",
+      "note_es": "Apunta a la última versión de Codestral o Devstral para autocompletado y agentes de código."
+    },
+    {
+      "pattern": "mistral-large",
+      "replacement": "mistral-large-latest",
+      "note_en": "Update pinned Mistral Large snapshot to the current GA version.",
+      "note_es": "Actualiza el snapshot fijado de Mistral Large a la versión GA vigente."
+    },
+    {
+      "pattern": "deepseek",
+      "replacement": "deepseek-chat / deepseek-reasoner (latest)",
+      "note_en": "Migrate pinned legacy DeepSeek snapshots to the active V3/V4 endpoints.",
+      "note_es": "Migra snapshots heredados de DeepSeek a los endpoints V3/V4 activos."
+    },
+    {
+      "pattern": "qwen",
+      "replacement": "qwen3-coder / qwen-plus (latest)",
+      "note_en": "Update legacy Qwen snapshots to the current Qwen3 GA models.",
+      "note_es": "Actualiza snapshots heredados de Qwen a los modelos Qwen3 GA vigentes."
+    },
+    {
+      "pattern": "llama-3.1",
+      "replacement": "llama-3.3-70b-instruct / llama-4",
+      "note_en": "Upgrade Llama 3.1 deployments to Llama 3.3 or Llama 4.",
+      "note_es": "Actualiza despliegues de Llama 3.1 a Llama 3.3 o Llama 4."
+    },
+    {
+      "pattern": "command-r",
+      "replacement": "command-a-03-2025",
+      "note_en": "Migrate Cohere Command R/R+ to Command A.",
+      "note_es": "Migra Cohere Command R/R+ a Command A."
+    }
+  ],
+  "curated_entries": [
+    {
+      "id": "gpt-4o-mini-2024-07-18",
+      "name": "OpenAI: GPT-4o mini (2024-07-18)",
+      "provider": "OpenAI",
+      "provider_slug": "openai",
+      "platform": "Direct API",
+      "platform_slug": "direct",
+      "deprecation_date": "2026-10-14",
+      "shutdown_date": "2027-01-14",
+      "replacement_model": "gpt-4.1-mini / gpt-5-mini",
+      "note_en": "Official OpenAI API retirement window for legacy gpt-4o-mini snapshot.",
+      "note_es": "Ventana oficial de retirada en la API de OpenAI para el snapshot gpt-4o-mini.",
+      "official_docs_url": "https://platform.openai.com/docs/deprecations"
+    },
+    {
+      "id": "gpt-4o",
+      "name": "OpenAI: GPT-4o",
+      "provider": "OpenAI",
+      "provider_slug": "openai",
+      "platform": "Direct API",
+      "platform_slug": "direct",
+      "deprecation_date": "2026-10-14",
+      "shutdown_date": "2027-01-14",
+      "replacement_model": "gpt-4.1 / gpt-5",
+      "note_en": "Official OpenAI API retirement schedule for legacy GPT-4o.",
+      "note_es": "Calendario oficial de retirada en la API de OpenAI para GPT-4o.",
+      "official_docs_url": "https://platform.openai.com/docs/deprecations"
+    },
+    {
+      "id": "azure/gpt-4o",
+      "name": "Azure OpenAI: GPT-4o",
+      "provider": "OpenAI",
+      "provider_slug": "openai",
+      "platform": "Azure OpenAI",
+      "platform_slug": "azure",
+      "deprecation_date": "2026-10-14",
+      "shutdown_date": "2027-03-31",
+      "replacement_model": "gpt-4.1 / gpt-5",
+      "note_en": "Azure OpenAI standard deployment retirement window; check auto-upgrade policy.",
+      "note_es": "Ventana de retirada en Azure OpenAI; revisa la política de actualización automática.",
+      "official_docs_url": "https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/model-retirements"
+    },
+    {
+      "id": "claude-sonnet-4-5-20250929",
+      "name": "Anthropic: Claude Sonnet 4.5 (2025-09-29)",
+      "provider": "Anthropic",
+      "provider_slug": "anthropic",
+      "platform": "Direct API",
+      "platform_slug": "direct",
+      "deprecation_date": "2026-09-29",
+      "shutdown_date": "2026-11-30",
+      "replacement_model": "claude-sonnet-4-6 / claude-sonnet-5",
+      "note_en": "Retired on Anthropic direct API; migrate to latest Claude Sonnet release.",
+      "note_es": "Retirado en la API directa de Anthropic; migra a la versión Claude Sonnet vigente.",
+      "official_docs_url": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations"
+    },
+    {
+      "id": "bedrock/anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "name": "AWS Bedrock: Claude Sonnet 4.5",
+      "provider": "Anthropic",
+      "provider_slug": "anthropic",
+      "platform": "AWS Bedrock",
+      "platform_slug": "bedrock",
+      "deprecation_date": "2026-09-29",
+      "shutdown_date": "2027-04-08",
+      "replacement_model": "claude-sonnet-4-6 / claude-sonnet-5",
+      "note_en": "AWS Bedrock maintains an extended lifecycle window compared to Anthropic direct API.",
+      "note_es": "AWS Bedrock mantiene una ventana de ciclo de vida extendida respecto a la API directa de Anthropic.",
+      "official_docs_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html"
+    },
+    {
+      "id": "vertex_ai/claude-sonnet-4-5@20250929",
+      "name": "Vertex AI: Claude Sonnet 4.5",
+      "provider": "Anthropic",
+      "provider_slug": "anthropic",
+      "platform": "Vertex AI",
+      "platform_slug": "vertex",
+      "deprecation_date": "2026-09-29",
+      "shutdown_date": "2027-03-15",
+      "replacement_model": "claude-sonnet-4-6 / claude-sonnet-5",
+      "note_en": "Vertex AI Model Garden retirement window for Claude Sonnet 4.5.",
+      "note_es": "Ventana de retirada en Vertex AI Model Garden para Claude Sonnet 4.5.",
+      "official_docs_url": "https://cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions"
+    }
+  ]
+}

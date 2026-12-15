@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Deprecation Radar — Model Sunset, Multi-Cloud &amp; Migration Tracker</title>
+  <meta name="description" content="Automated daily tracker of AI model deprecation dates, multi-cloud sunset windows, stack migration audits, and .ics calendar alerts.">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="alternate" type="application/rss+xml" title="AI Deprecation Radar RSS" href="data/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="assets/logo.png" alt="AI Deprecation Radar logo" class="brand-logo" width="40" height="40">
+        <div>
+          <div class="brand-title-row">
+            <h1>AI Deprecation Radar</h1>
+            <span id="app-version" class="version-pill mono" title="App version">v1.0.0</span>
+            <span id="last-updated-badge" class="status-pill">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span class="status-text">Loading...</span>
+            </span>
+          </div>
+          <p class="subtitle" data-i18n="subtitle">Daily AI model deprecation, retirement &amp; multi-cloud migration index</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="guide-open-btn" type="button" class="btn btn-ghost btn-sm">
+          <span aria-hidden="true">?</span>
+          <span data-i18n="guide_btn">Guide</span>
+        </button>
+
+        <details id="data-dropdown" class="dropdown">
+          <summary class="btn btn-secondary btn-sm" data-i18n="open_data">Open Data ▾</summary>
+          <div class="dropdown-menu" role="menu">
+            <a href="data/latest.json" download class="dropdown-item" role="menuitem">latest.json <span>JSON</span></a>
+            <a href="data/deprecations.csv" download class="dropdown-item" role="menuitem">deprecations.csv <span>CSV</span></a>
+            <a href="data/changelog.json" download class="dropdown-item" role="menuitem">changelog.json <span>JSON</span></a>
+            <a href="data/history.json" download class="dropdown-item" role="menuitem">history.json <span>JSON</span></a>
+            <a href="data/feed.xml" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">feed.xml <span>RSS</span></a>
+          </div>
+        </details>
+
+        <a href="https://jdombriz.github.io/llm-pricing-radar/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="pricing_radar_link">Pricing Radar ↗</a>
+
+        <a href="https://github.com/JDombriz/ai-deprecation-radar" target="_blank" rel="noopener noreferrer" class="btn btn-repo btn-sm">
+          <span data-i18n="github_repo">GitHub Repo ↗</span>
+        </a>
+
+        <div class="lang-segmented" role="group" aria-label="Language">
+          <button id="lang-en" type="button" class="lang-seg-btn active" data-lang="en">EN</button>
+          <button id="lang-es" type="button" class="lang-seg-btn" data-lang="es">ES</button>
+        </div>
+
+        <button id="theme-toggle" type="button" class="btn btn-secondary btn-icon" aria-label="Toggle color theme" title="Toggle color theme">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Interactive Urgency Traffic-Light KPIs -->
+    <section class="kpi-grid" aria-label="Urgency Summary">
+      <button type="button" class="card kpi-card kpi-filter-btn kpi-critical" data-urgency="critical">
+        <span class="kpi-label" data-i18n="urg_critical">Critical ≤ 30d</span>
+        <strong id="kpi-critical" class="kpi-value mono">—</strong>
+        <span class="kpi-sub" data-i18n="urg_critical_sub">Immediate migration needed</span>
+      </button>
+      <button type="button" class="card kpi-card kpi-filter-btn kpi-soon" data-urgency="soon">
+        <span class="kpi-label" data-i18n="urg_soon">Soon 31–90d</span>
+        <strong id="kpi-soon" class="kpi-value mono">—</strong>
+        <span class="kpi-sub" data-i18n="urg_soon_sub">Plan sprint migration</span>
+      </button>
+      <button type="button" class="card kpi-card kpi-filter-btn kpi-planned" data-urgency="planned">
+        <span class="kpi-label" data-i18n="urg_planned">Planned &gt; 90d</span>
+        <strong id="kpi-planned" class="kpi-value mono">—</strong>
+        <span class="kpi-sub" data-i18n="urg_planned_sub">Scheduled future sunset</span>
+      </button>
+      <button type="button" class="card kpi-card kpi-filter-btn" data-urgency="retired">
+        <span class="kpi-label" data-i18n="urg_retired">Retired</span>
+        <strong id="kpi-retired" class="kpi-value mono">—</strong>
+        <span class="kpi-sub" data-i18n="urg_retired_sub">Past shutdown date</span>
+      </button>
+      <button type="button" class="card kpi-card kpi-filter-btn kpi-multicloud" data-multicloud="1">
+        <span class="kpi-label" data-i18n="urg_multicloud">Multi-Cloud Families</span>
+        <strong id="kpi-multicloud" class="kpi-value mono">—</strong>
+        <span class="kpi-sub" data-i18n="urg_multicloud_sub">Different dates by cloud</span>
+      </button>
+    </section>
+
+    <!-- Local Client-Side Stack Checker -->
+    <section class="card checker-card" aria-label="Stack Checker">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="checker_title">Audit Your Stack</h2>
+          <p class="section-desc" data-i18n="checker_desc">Paste model IDs, JSON, .env, YAML, or code snippets. Runs 100% locally in your browser.</p>
+        </div>
+        <div class="checker-presets">
+          <button type="button" class="pill checker-preset-btn" data-preset="openai" data-i18n="checker_ex_openai">OpenAI Legacy</button>
+          <button type="button" class="pill checker-preset-btn" data-preset="claude" data-i18n="checker_ex_claude">Multi-cloud Claude</button>
+          <button type="button" class="pill checker-preset-btn" data-preset="gemini" data-i18n="checker_ex_gemini">Gemini Stack</button>
+        </div>
+      </div>
+
+      <textarea id="checker-input" class="checker-textarea mono" rows="3" data-i18n-placeholder="checker_placeholder" placeholder="Paste model IDs or config here..."></textarea>
+
+      <div class="checker-actions-bar">
+        <div class="checker-btn-group">
+          <button id="checker-scan-btn" type="button" class="btn btn-primary btn-sm" data-i18n="checker_analyze">Scan Stack</button>
+          <button id="checker-clear-btn" type="button" class="btn btn-ghost btn-sm" data-i18n="checker_clear">Clear</button>
+        </div>
+        <div id="checker-export-actions" class="checker-btn-group" hidden>
+          <button id="checker-copy-md-btn" type="button" class="btn btn-secondary btn-sm" data-i18n="checker_copy_md">Copy Markdown Report</button>
+          <button id="checker-ics-btn" type="button" class="btn btn-secondary btn-sm" data-i18n="checker_export_ics">Export Alerts (.ics)</button>
+          <button id="checker-share-btn" type="button" class="btn btn-repo btn-sm" data-i18n="checker_share">Share Audit</button>
+        </div>
+      </div>
+
+      <div id="checker-results" class="checker-results" hidden aria-live="polite">
+        <p id="checker-summary" class="checker-summary"></p>
+        <div class="checker-table-wrap">
+          <table class="checker-table">
+            <thead>
+              <tr>
+                <th data-i18n="checker_col_input">Detected Token</th>
+                <th data-i18n="checker_col_match">Matched Entry</th>
+                <th data-i18n="checker_col_platform">Platform</th>
+                <th data-i18n="checker_col_status">Status</th>
+                <th data-i18n="checker_col_date">Shutdown</th>
+                <th data-i18n="checker_col_repl">Recommended Replacement</th>
+              </tr>
+            </thead>
+            <tbody id="checker-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Filterable Deprecation Table -->
+    <section class="card table-card" aria-label="Deprecation Schedule">
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <input id="search-input" type="search" data-i18n-placeholder="search_placeholder" placeholder="Search model ID, family, or replacement..." aria-label="Search models">
+          <select id="platform-filter" aria-label="Filter by platform">
+            <option value="" data-i18n="all_platforms">All Platforms</option>
+          </select>
+          <select id="provider-filter" aria-label="Filter by provider">
+            <option value="" data-i18n="all_providers">All Providers</option>
+          </select>
+          <button id="export-90d-ics-btn" type="button" class="btn btn-secondary btn-sm">
+            <span aria-hidden="true">📅</span> <span data-i18n="export_90d_ics">Export Next 90d (.ics)</span>
+          </button>
+          <button id="share-view-btn" type="button" class="btn btn-secondary btn-sm">
+            <span aria-hidden="true">🔗</span> <span data-i18n="share_view">Share view</span>
+          </button>
+        </div>
+
+        <div class="toolbar-row toolbar-filters">
+          <div class="urg-pills" role="group" aria-label="Filter by urgency">
+            <button type="button" class="pill urg-btn active" data-urgency="all" data-i18n="filter_all">All</button>
+            <button type="button" class="pill urg-btn" data-urgency="critical" data-i18n="filter_critical">Critical (≤30d)</button>
+            <button type="button" class="pill urg-btn" data-urgency="soon" data-i18n="filter_soon">Soon (31–90d)</button>
+            <button type="button" class="pill urg-btn" data-urgency="planned" data-i18n="filter_planned">Planned (&gt;90d)</button>
+            <button type="button" class="pill urg-btn" data-urgency="retired" data-i18n="filter_retired">Retired</button>
+          </div>
+
+          <label class="toggle-check">
+            <input id="mc-only-toggle" type="checkbox">
+            <span data-i18n="filter_multicloud_only">Multi-cloud only</span>
+          </label>
+
+          <div class="toolbar-meta">
+            <button id="clear-filters-btn" type="button" class="btn btn-ghost btn-sm" hidden data-i18n="clear_filters">Clear filters</button>
+            <span id="results-count" class="results-count mono">0 entries</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table id="models-table">
+          <colgroup>
+            <col style="width: 24%">
+            <col style="width: 10%">
+            <col style="width: 11%">
+            <col style="width: 11%">
+            <col style="width: 11%">
+            <col style="width: 9%">
+            <col style="width: 17%">
+            <col style="width: 7%">
+          </colgroup>
+          <thead>
+            <tr>
+              <th data-sort="id" class="sortable" data-i18n="col_model">Model / ID</th>
+              <th data-sort="provider" class="sortable" data-i18n="col_provider">Provider</th>
+              <th data-sort="platform" class="sortable" data-i18n="col_platform">Platform</th>
+              <th data-sort="urgency" class="sortable" data-i18n="col_urgency">Status</th>
+              <th data-sort="shutdown_date" class="sortable" data-i18n="col_shutdown">Shutdown Date</th>
+              <th data-sort="days_remaining" class="sortable sort-asc num" data-i18n="col_days">Countdown</th>
+              <th data-sort="replacement_model" class="sortable" data-i18n="col_replacement">Recommended Replacement</th>
+              <th data-i18n="col_actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="models-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Multi-Cloud Lifecycle Comparison -->
+    <section class="card" aria-label="Multi-Cloud Comparison">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="mc_title">Multi-Cloud Lifecycle Comparison</h2>
+          <p class="section-desc" data-i18n="mc_desc">Same model family with different shutdown dates across Direct API, AWS Bedrock, Azure OpenAI, Vertex AI, or OpenRouter.</p>
+        </div>
+        <span id="mc-count-badge" class="badge badge-accent">0 families</span>
+      </div>
+      <div id="mc-grid" class="mc-grid"></div>
+    </section>
+
+    <!-- Collapsible Lifecycle Changelog -->
+    <section class="card changelog-card">
+      <button id="changelog-toggle" type="button" class="collapsible-header" aria-expanded="false" aria-controls="changelog-body">
+        <div class="collapsible-title">
+          <h2 data-i18n="changelog_title">Lifecycle Changelog</h2>
+          <span id="changelog-summary-badge" class="badge badge-muted">0 changes</span>
+        </div>
+        <span class="chevron" aria-hidden="true">▾</span>
+      </button>
+      <div id="changelog-body" class="collapsible-body" hidden>
+        <div id="changelog-list" class="changelog-list"></div>
+      </div>
+    </section>
+
+    <!-- Charts Side by Side -->
+    <section class="charts-grid" aria-label="Lifecycle Visualizations">
+      <article class="card chart-card">
+        <div class="chart-head">
+          <h3 data-i18n="chart_timeline_title">Upcoming Retirements (Next 12 Months)</h3>
+          <span class="chart-hint" data-i18n="chart_timeline_hint">Models by shutdown month &amp; urgency</span>
+        </div>
+        <div id="timeline-chart-wrap" class="svg-wrap"></div>
+      </article>
+
+      <article class="card chart-card">
+        <div class="chart-head">
+          <h3 data-i18n="chart_platform_title">Tracked Entries by Platform</h3>
+          <span class="chart-hint" data-i18n="chart_platform_hint">Active upcoming vs. retired</span>
+        </div>
+        <div id="platform-chart-wrap" class="svg-wrap"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-author">
+        <div class="author-head">
+          <img src="assets/pepe.jpg" alt="Pepe (José Domingo Dombriz)" class="author-photo" width="144" height="144" loading="lazy">
+          <div>
+            <strong>Pepe (José Domingo Dombriz)</strong>
+            <span class="author-role" data-i18n="footer_author_role">Tech Presales · Business Development · AI Transformation</span>
+          </div>
+        </div>
+        <p class="footer-bio" data-i18n="footer_bio">
+          Over 15 years working at the intersection of technology and business: from full-stack development and project leadership to managing software &amp; automation teams, and today in tech presales, business development, and AI-driven digital transformation—bridging architecture, unit economics, and operational governance.
+        </p>
+        <div class="footer-links">
+          <a href="https://www.linkedin.com/in/jos%C3%A9-domingo-dombriz-rodr%C3%ADguez-04b85a170/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">LinkedIn ↗</a>
+          <a href="https://github.com/JDombriz/ai-deprecation-radar" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub · ai-deprecation-radar ↗</a>
+          <a href="https://jdombriz.github.io/llm-pricing-radar/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">LLM Pricing Radar ↗</a>
+          <a href="https://jdombriz.github.io/ai-atlas/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">AI Atlas ↗</a>
+        </div>
+      </div>
+
+      <div class="footer-sources">
+        <h3 data-i18n="footer_sources_title">Data Sources &amp; Open Data</h3>
+        <p class="footer-sources-desc" data-i18n="footer_sources_desc">
+          Synced daily at 06:30 UTC via GitHub Actions from LiteLLM Lifecycle Map, OpenRouter API, models.dev, and curated official provider schedules.
+        </p>
+        <div class="footer-data-pills">
+          <a href="data/latest.json" download class="pill">latest.json</a>
+          <a href="data/deprecations.csv" download class="pill">deprecations.csv</a>
+          <a href="data/changelog.json" download class="pill">changelog.json</a>
+          <a href="data/history.json" download class="pill">history.json</a>
+          <a href="data/feed.xml" target="_blank" rel="noopener noreferrer" class="pill">feed.xml (RSS)</a>
+        </div>
+        <p class="footer-license" data-i18n="footer_license">MIT License · Built by JDombriz</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+
+  <!-- Guide Modal -->
+  <div id="briefing-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="briefing-title">
+    <div class="modal-dialog card brief-dialog">
+      <div class="modal-header">
+        <div class="brief-header-left">
+          <img src="assets/logo.png" alt="AI Deprecation Radar logo" class="brand-logo" width="38" height="38">
+          <div>
+            <h2 id="briefing-title" data-i18n="brief_title">Welcome to AI Deprecation Radar</h2>
+            <p class="subtitle" data-i18n="brief_subtitle">Track model retirements across clouds before they break production</p>
+          </div>
+        </div>
+        <button id="briefing-close" type="button" class="btn btn-ghost btn-sm" aria-label="Close guide">✕</button>
+      </div>
+      <div class="brief-steps">
+        <div class="brief-step">
+          <span class="brief-step-num mono">1</span>
+          <div>
+            <strong data-i18n="brief_step1_title">Triage by urgency</strong>
+            <p data-i18n="brief_step1_desc">Click any traffic-light card (Critical ≤30d, Soon 31–90d, Planned, Retired) to focus on immediate migration priorities.</p>
+          </div>
+        </div>
+        <div class="brief-step">
+          <span class="brief-step-num mono">2</span>
+          <div>
+            <strong data-i18n="brief_step2_title">Scan your own stack locally</strong>
+            <p data-i18n="brief_step2_desc">Paste your model IDs, .env, JSON, or code in the Stack Checker—100% client-side—to get a Markdown migration plan and .ics calendar alerts.</p>
+          </div>
+        </div>
+        <div class="brief-step">
+          <span class="brief-step-num mono">3</span>
+          <div>
+            <strong data-i18n="brief_step3_title">Compare multi-cloud windows</strong>
+            <p data-i18n="brief_step3_desc">See when AWS Bedrock, Azure OpenAI, or Vertex AI offer extra months compared to direct APIs, and jump to LLM Pricing Radar to cost-check replacements.</p>
+          </div>
+        </div>
+      </div>
+      <div class="brief-footer">
+        <label class="toggle-check">
+          <input id="briefing-dont-show" type="checkbox">
+          <span data-i18n="brief_dont_show">Don't show again on startup</span>
+        </label>
+        <button id="briefing-start" type="button" class="btn btn-primary btn-sm" data-i18n="brief_start">Start tracking →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="model-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog card">
+      <div class="modal-header">
+        <div>
+          <span id="modal-provider" class="badge badge-accent"></span>
+          <h2 id="modal-title"></h2>
+        </div>
+        <button id="modal-close" type="button" class="btn btn-ghost btn-sm" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-id-row">
+        <code id="modal-id"></code>
+        <div class="modal-id-actions">
+          <button id="modal-ics-btn" type="button" class="btn btn-repo btn-sm" data-i18n="modal_ics_btn">Download .ics Reminder</button>
+          <button id="modal-copy-id" type="button" class="btn btn-secondary btn-sm" data-i18n="copy_id">Copy ID</button>
+        </div>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-audit" class="modal-audit"></div>
+    </div>
+  </div>
+
+  <script src="data/bootstrap.js?v=1"></script>
+  <script src="i18n.js?v=1"></script>
+  <script src="charts.js?v=1"></script>
+  <script src="checker.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>

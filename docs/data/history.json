@@ -1,0 +1,16 @@
+[
+  {
+    "date": "2026-12-15",
+    "total_tracked": 1553,
+    "upcoming_count": 1037,
+    "retired_count": 516,
+    "urgency_counts": {
+      "critical": 104,
+      "soon": 127,
+      "planned": 806,
+      "retired": 516
+    },
+    "platform_count": 7,
+    "multi_cloud_families_count": 126
+  }
+]
