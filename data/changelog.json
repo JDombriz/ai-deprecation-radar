@@ -1,5 +1,194 @@
 [
   {
+    "date": "2026-12-16",
+    "updated_at": "2026-12-16T17:29:02Z",
+    "is_baseline": false,
+    "added": [
+      {
+        "uid": "azure::azure/apac/gpt-6.3-astra",
+        "id": "azure/apac/gpt-6.3-astra",
+        "name": "azure/apac/gpt-6.3-astra",
+        "provider": "OpenAI",
+        "platform": "Azure OpenAI",
+        "shutdown_date": "2027-12-11"
+      },
+      {
+        "uid": "azure::azure/eu/gpt-6.3-astra",
+        "id": "azure/eu/gpt-6.3-astra",
+        "name": "azure/eu/gpt-6.3-astra",
+        "provider": "OpenAI",
+        "platform": "Azure OpenAI",
+        "shutdown_date": "2027-12-11"
+      },
+      {
+        "uid": "azure::azure/gpt-6.3-astra",
+        "id": "azure/gpt-6.3-astra",
+        "name": "azure/gpt-6.3-astra",
+        "provider": "OpenAI",
+        "platform": "Azure OpenAI",
+        "shutdown_date": "2027-12-11"
+      },
+      {
+        "uid": "azure::azure/us/gpt-6.3-astra",
+        "id": "azure/us/gpt-6.3-astra",
+        "name": "azure/us/gpt-6.3-astra",
+        "provider": "OpenAI",
+        "platform": "Azure OpenAI",
+        "shutdown_date": "2027-12-11"
+      },
+      {
+        "uid": "direct::abliteration/abliterated-model-large",
+        "id": "abliteration/abliterated-model-large",
+        "name": "abliteration/abliterated-model-large",
+        "provider": "Abliteration",
+        "platform": "Direct API",
+        "shutdown_date": "2026-12-24"
+      },
+      {
+        "uid": "direct::gpt-4o-mini-search-preview",
+        "id": "gpt-4o-mini-search-preview",
+        "name": "gpt-4o-mini-search-preview",
+        "provider": "OpenAI",
+        "platform": "Direct API",
+        "shutdown_date": "2026-07-23"
+      },
+      {
+        "uid": "direct::gpt-4o-search-preview",
+        "id": "gpt-4o-search-preview",
+        "name": "gpt-4o-search-preview",
+        "provider": "OpenAI",
+        "platform": "Direct API",
+        "shutdown_date": "2026-07-23"
+      }
+    ],
+    "removed": [
+      {
+        "uid": "openrouter::inclusionai/ling-3.0-flash-vl",
+        "id": "inclusionai/ling-3.0-flash-vl",
+        "name": "inclusionAI: Ling 3.0 Flash VL",
+        "provider": "Inclusionai",
+        "platform": "OpenRouter",
+        "shutdown_date": "2026-12-15"
+      }
+    ],
+    "date_changes": [
+      {
+        "uid": "azure::azure/tts-1",
+        "id": "azure/tts-1",
+        "name": "azure/tts-1",
+        "provider": "Azure",
+        "platform": "Azure OpenAI",
+        "old_shutdown_date": "2026-12-15",
+        "new_shutdown_date": "2027-01-20",
+        "delta_days": 36,
+        "direction": "extended"
+      },
+      {
+        "uid": "azure::azure/tts-1-hd",
+        "id": "azure/tts-1-hd",
+        "name": "azure/tts-1-hd",
+        "provider": "Azure",
+        "platform": "Azure OpenAI",
+        "old_shutdown_date": "2026-12-15",
+        "new_shutdown_date": "2027-01-20",
+        "delta_days": 36,
+        "direction": "extended"
+      },
+      {
+        "uid": "azure::azure_ai/MAI-Code-1.1-Flash",
+        "id": "azure_ai/MAI-Code-1.1-Flash",
+        "name": "azure_ai/MAI-Code-1.1-Flash",
+        "provider": "Azure Ai",
+        "platform": "Azure AI",
+        "old_shutdown_date": "2026-12-09",
+        "new_shutdown_date": "2027-02-09",
+        "delta_days": 62,
+        "direction": "extended"
+      },
+      {
+        "uid": "direct::github_copilot/kimi-k3",
+        "id": "github_copilot/kimi-k3",
+        "name": "github_copilot/kimi-k3",
+        "provider": "Github Copilot",
+        "platform": "Direct API",
+        "old_shutdown_date": "2026-12-14",
+        "new_shutdown_date": "2026-12-18",
+        "delta_days": 4,
+        "direction": "extended"
+      },
+      {
+        "uid": "direct::wandb/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B",
+        "id": "wandb/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B",
+        "name": "wandb/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B",
+        "provider": "Wandb",
+        "platform": "Direct API",
+        "old_shutdown_date": "2027-01-11",
+        "new_shutdown_date": "2026-12-21",
+        "delta_days": -21,
+        "direction": "accelerated"
+      },
+      {
+        "uid": "vertex::gemini-live-2.5-flash-native-audio",
+        "id": "gemini-live-2.5-flash-native-audio",
+        "name": "gemini-live-2.5-flash-native-audio",
+        "provider": "Google",
+        "platform": "Vertex AI",
+        "old_shutdown_date": "2026-12-13",
+        "new_shutdown_date": "2027-03-31",
+        "delta_days": 108,
+        "direction": "extended"
+      }
+    ],
+    "newly_retired": [
+      {
+        "uid": "azure::azure_ai/whisper",
+        "id": "azure_ai/whisper",
+        "name": "azure_ai/whisper",
+        "provider": "Azure Ai",
+        "platform": "Azure AI",
+        "shutdown_date": "2026-12-15"
+      },
+      {
+        "uid": "direct::gemini/gemini-4-argon",
+        "id": "gemini/gemini-4-argon",
+        "name": "gemini/gemini-4-argon",
+        "provider": "Google",
+        "platform": "Direct API",
+        "shutdown_date": "2026-12-15"
+      },
+      {
+        "uid": "direct::gemini/lyria-realtime-exp",
+        "id": "gemini/lyria-realtime-exp",
+        "name": "gemini/lyria-realtime-exp",
+        "provider": "Google",
+        "platform": "Direct API",
+        "shutdown_date": "2026-12-15"
+      },
+      {
+        "uid": "direct::soniox/stt-async-v5",
+        "id": "soniox/stt-async-v5",
+        "name": "soniox/stt-async-v5",
+        "provider": "Soniox",
+        "platform": "Direct API",
+        "shutdown_date": "2026-12-15"
+      },
+      {
+        "uid": "direct::soniox/stt-rt-v5",
+        "id": "soniox/stt-rt-v5",
+        "name": "soniox/stt-rt-v5",
+        "provider": "Soniox",
+        "platform": "Direct API",
+        "shutdown_date": "2026-12-15"
+      }
+    ],
+    "stats": {
+      "added_count": 7,
+      "removed_count": 1,
+      "date_changes_count": 6,
+      "newly_retired_count": 5
+    }
+  },
+  {
     "date": "2026-12-15",
     "updated_at": "2026-12-15T12:10:56Z",
     "is_baseline": true,
