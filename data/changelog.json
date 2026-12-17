@@ -1,5 +1,58 @@
 [
   {
+    "date": "2026-12-17",
+    "updated_at": "2026-12-17T13:38:59Z",
+    "is_baseline": false,
+    "added": [
+      {
+        "uid": "direct::anthropic_google_cloud/claude-opus-4-5-20251101",
+        "id": "anthropic_google_cloud/claude-opus-4-5-20251101",
+        "name": "anthropic_google_cloud/claude-opus-4-5-20251101",
+        "provider": "Anthropic",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-22"
+      }
+    ],
+    "removed": [],
+    "date_changes": [
+      {
+        "uid": "azure::azure_ai/whisper",
+        "id": "azure_ai/whisper",
+        "name": "azure_ai/whisper",
+        "provider": "Azure Ai",
+        "platform": "Azure AI",
+        "old_shutdown_date": "2026-12-15",
+        "new_shutdown_date": "2027-02-26",
+        "delta_days": 73,
+        "direction": "extended"
+      }
+    ],
+    "newly_retired": [
+      {
+        "uid": "direct::meta/muse-spark-1.2-contributor",
+        "id": "meta/muse-spark-1.2-contributor",
+        "name": "meta/muse-spark-1.2-contributor",
+        "provider": "Meta",
+        "platform": "Direct API",
+        "shutdown_date": "2026-12-16"
+      },
+      {
+        "uid": "direct::meta/muse-spark-1.3-contributor",
+        "id": "meta/muse-spark-1.3-contributor",
+        "name": "meta/muse-spark-1.3-contributor",
+        "provider": "Meta",
+        "platform": "Direct API",
+        "shutdown_date": "2026-12-16"
+      }
+    ],
+    "stats": {
+      "added_count": 1,
+      "removed_count": 0,
+      "date_changes_count": 1,
+      "newly_retired_count": 2
+    }
+  },
+  {
     "date": "2026-12-16",
     "updated_at": "2026-12-16T17:29:02Z",
     "is_baseline": false,
