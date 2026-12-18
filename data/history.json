@@ -40,5 +40,19 @@
     },
     "platform_count": 7,
     "multi_cloud_families_count": 126
+  },
+  {
+    "date": "2026-12-18",
+    "total_tracked": 1567,
+    "upcoming_count": 1042,
+    "retired_count": 525,
+    "urgency_counts": {
+      "critical": 101,
+      "soon": 133,
+      "planned": 808,
+      "retired": 525
+    },
+    "platform_count": 7,
+    "multi_cloud_families_count": 126
   }
 ]

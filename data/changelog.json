@@ -1,5 +1,131 @@
 [
   {
+    "date": "2026-12-18",
+    "updated_at": "2026-12-18T13:12:26Z",
+    "is_baseline": false,
+    "added": [
+      {
+        "uid": "direct::cohere/parse-v5.0",
+        "id": "cohere/parse-v5.0",
+        "name": "cohere/parse-v5.0",
+        "provider": "Cohere",
+        "platform": "Direct API",
+        "shutdown_date": "2027-02-15"
+      },
+      {
+        "uid": "direct::crusoe/Qwen/Qwen3-235B-A22B-Instruct-2507",
+        "id": "crusoe/Qwen/Qwen3-235B-A22B-Instruct-2507",
+        "name": "crusoe/Qwen/Qwen3-235B-A22B-Instruct-2507",
+        "provider": "Qwen",
+        "platform": "Direct API",
+        "shutdown_date": "2026-09-12"
+      },
+      {
+        "uid": "direct::crusoe/deepseek-ai/DeepSeek-V3-0324",
+        "id": "crusoe/deepseek-ai/DeepSeek-V3-0324",
+        "name": "crusoe/deepseek-ai/DeepSeek-V3-0324",
+        "provider": "DeepSeek",
+        "platform": "Direct API",
+        "shutdown_date": "2026-09-12"
+      },
+      {
+        "uid": "direct::crusoe/meta-llama/Llama-3.3-70B-Instruct",
+        "id": "crusoe/meta-llama/Llama-3.3-70B-Instruct",
+        "name": "crusoe/meta-llama/Llama-3.3-70B-Instruct",
+        "provider": "Meta",
+        "platform": "Direct API",
+        "shutdown_date": "2026-09-12"
+      },
+      {
+        "uid": "direct::crusoe/zai-org/GLM-5.3",
+        "id": "crusoe/zai-org/GLM-5.3",
+        "name": "crusoe/zai-org/GLM-5.3",
+        "provider": "Crusoe",
+        "platform": "Direct API",
+        "shutdown_date": "2026-12-24"
+      },
+      {
+        "uid": "openrouter::thinkingmachines/inkling-small",
+        "id": "thinkingmachines/inkling-small",
+        "name": "Thinking Machines: Inkling Small",
+        "provider": "Thinkingmachines",
+        "platform": "OpenRouter",
+        "shutdown_date": "2026-12-24"
+      },
+      {
+        "uid": "openrouter::z-ai/glm-4.7",
+        "id": "z-ai/glm-4.7",
+        "name": "Z.ai: GLM 4.7",
+        "provider": "Z.ai",
+        "platform": "OpenRouter",
+        "shutdown_date": "2026-12-31"
+      }
+    ],
+    "removed": [],
+    "date_changes": [
+      {
+        "uid": "direct::gemini-2.5-flash-preview-tts",
+        "id": "gemini-2.5-flash-preview-tts",
+        "name": "gemini-2.5-flash-preview-tts",
+        "provider": "Google",
+        "platform": "Direct API",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-30",
+        "delta_days": 43,
+        "direction": "extended"
+      },
+      {
+        "uid": "direct::gemini/gemini-2.5-flash-preview-tts",
+        "id": "gemini/gemini-2.5-flash-preview-tts",
+        "name": "gemini/gemini-2.5-flash-preview-tts",
+        "provider": "Google",
+        "platform": "Direct API",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-30",
+        "delta_days": 43,
+        "direction": "extended"
+      },
+      {
+        "uid": "direct::gemini/gemini-2.5-pro-preview-tts",
+        "id": "gemini/gemini-2.5-pro-preview-tts",
+        "name": "gemini/gemini-2.5-pro-preview-tts",
+        "provider": "Google",
+        "platform": "Direct API",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-30",
+        "delta_days": 43,
+        "direction": "extended"
+      },
+      {
+        "uid": "direct::gemini/gemini-3.1-flash-tts-preview",
+        "id": "gemini/gemini-3.1-flash-tts-preview",
+        "name": "gemini/gemini-3.1-flash-tts-preview",
+        "provider": "Google",
+        "platform": "Direct API",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-30",
+        "delta_days": 43,
+        "direction": "extended"
+      }
+    ],
+    "newly_retired": [
+      {
+        "uid": "direct::aiand/motif-technologies/motif-3",
+        "id": "aiand/motif-technologies/motif-3",
+        "name": "aiand/motif-technologies/motif-3",
+        "provider": "Aiand",
+        "platform": "Direct API",
+        "shutdown_date": "2026-12-17"
+      }
+    ],
+    "stats": {
+      "added_count": 7,
+      "removed_count": 0,
+      "date_changes_count": 4,
+      "newly_retired_count": 1
+    }
+  },
+  {
     "date": "2026-12-17",
     "updated_at": "2026-12-17T13:38:59Z",
     "is_baseline": false,
