@@ -4,186 +4,186 @@
     <title>AI Deprecation Radar</title>
     <link>https://jdombriz.github.io/ai-deprecation-radar/</link>
     <description>Upcoming AI model deprecations and retirements across providers and clouds.</description>
-    <lastBuildDate>2026-12-18T13:12:26Z</lastBuildDate>
+    <lastBuildDate>2026-12-19T12:39:15Z</lastBuildDate>
     <item>
-      <title>[CRITICAL] Github Copilot (Direct API): github_copilot/kimi-k3 — 2026-12-18</title>
+      <title>[CRITICAL] Wandb (Direct API): wandb/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B — 2026-12-21</title>
       <link>https://openrouter.ai/models</link>
-      <guid isPermaLink="false">direct::github_copilot/kimi-k3::2026-12-18</guid>
-      <description>Shutdown: 2026-12-18 (0 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
+      <guid isPermaLink="false">direct::wandb/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B::2026-12-21</guid>
+      <description>Shutdown: 2026-12-21 (2 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
     </item>
     <item>
-      <title>[CRITICAL] Github Copilot (Direct API): github_copilot/mai-code-1.1-flash — 2026-12-18</title>
-      <link>https://openrouter.ai/models</link>
-      <guid isPermaLink="false">direct::github_copilot/mai-code-1.1-flash::2026-12-18</guid>
-      <description>Shutdown: 2026-12-18 (0 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
-    </item>
-    <item>
-      <title>[CRITICAL] Google (Together AI): together_ai/google/flash-image-2.5 — 2026-12-18</title>
-      <link>https://ai.google.dev/gemini-api/docs/deprecations</link>
-      <guid isPermaLink="false">together::together_ai/google/flash-image-2.5::2026-12-18</guid>
-      <description>Shutdown: 2026-12-18 (0 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
-    </item>
-    <item>
-      <title>[CRITICAL] Google (Together AI): together_ai/google/flash-image-3.1 — 2026-12-18</title>
-      <link>https://ai.google.dev/gemini-api/docs/deprecations</link>
-      <guid isPermaLink="false">together::together_ai/google/flash-image-3.1::2026-12-18</guid>
-      <description>Shutdown: 2026-12-18 (0 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
-    </item>
-    <item>
-      <title>[CRITICAL] Google (Together AI): together_ai/google/flash-image-3.1-lite — 2026-12-18</title>
-      <link>https://ai.google.dev/gemini-api/docs/deprecations</link>
-      <guid isPermaLink="false">together::together_ai/google/flash-image-3.1-lite::2026-12-18</guid>
-      <description>Shutdown: 2026-12-18 (0 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
-    </item>
-    <item>
-      <title>[CRITICAL] Google (Together AI): together_ai/google/gemini-3-pro-image — 2026-12-18</title>
-      <link>https://ai.google.dev/gemini-api/docs/deprecations</link>
-      <guid isPermaLink="false">together::together_ai/google/gemini-3-pro-image::2026-12-18</guid>
-      <description>Shutdown: 2026-12-18 (0 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
-    </item>
-    <item>
-      <title>[CRITICAL] OpenAI (Together AI): together_ai/openai/gpt-image-1.5 — 2026-12-18</title>
+      <title>[CRITICAL] OpenAI (Direct API): chatgpt/gpt-5.6-sol — 2026-12-23</title>
       <link>https://platform.openai.com/docs/deprecations</link>
-      <guid isPermaLink="false">together::together_ai/openai/gpt-image-1.5::2026-12-18</guid>
-      <description>Shutdown: 2026-12-18 (0 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
+      <guid isPermaLink="false">direct::chatgpt/gpt-5.6-sol::2026-12-23</guid>
+      <description>Shutdown: 2026-12-23 (4 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
     </item>
     <item>
-      <title>[CRITICAL] OpenAI (Together AI): together_ai/openai/gpt-image-2 — 2026-12-18</title>
+      <title>[CRITICAL] OpenAI (Direct API): chatgpt/gpt-5.6-terra — 2026-12-23</title>
       <link>https://platform.openai.com/docs/deprecations</link>
-      <guid isPermaLink="false">together::together_ai/openai/gpt-image-2::2026-12-18</guid>
-      <description>Shutdown: 2026-12-18 (0 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
+      <guid isPermaLink="false">direct::chatgpt/gpt-5.6-terra::2026-12-23</guid>
+      <description>Shutdown: 2026-12-23 (4 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
     </item>
     <item>
-      <title>[CRITICAL] Qwen (Together AI): together_ai/Qwen/Qwen-Image — 2026-12-18</title>
-      <link>https://help.aliyun.com/zh/model-studio/models</link>
-      <guid isPermaLink="false">together::together_ai/Qwen/Qwen-Image::2026-12-18</guid>
-      <description>Shutdown: 2026-12-18 (0 days remaining). Recommended replacement: qwen3-coder / qwen-plus (latest). Update legacy Qwen snapshots to the current Qwen3 GA models.</description>
-    </item>
-    <item>
-      <title>[CRITICAL] Qwen (Together AI): together_ai/Qwen/Qwen-Image-2.0 — 2026-12-18</title>
-      <link>https://help.aliyun.com/zh/model-studio/models</link>
-      <guid isPermaLink="false">together::together_ai/Qwen/Qwen-Image-2.0::2026-12-18</guid>
-      <description>Shutdown: 2026-12-18 (0 days remaining). Recommended replacement: qwen3-coder / qwen-plus (latest). Update legacy Qwen snapshots to the current Qwen3 GA models.</description>
-    </item>
-    <item>
-      <title>[CRITICAL] Qwen (Together AI): together_ai/Qwen/Qwen-Image-2.0-Pro — 2026-12-18</title>
-      <link>https://help.aliyun.com/zh/model-studio/models</link>
-      <guid isPermaLink="false">together::together_ai/Qwen/Qwen-Image-2.0-Pro::2026-12-18</guid>
-      <description>Shutdown: 2026-12-18 (0 days remaining). Recommended replacement: qwen3-coder / qwen-plus (latest). Update legacy Qwen snapshots to the current Qwen3 GA models.</description>
-    </item>
-    <item>
-      <title>[CRITICAL] Qwen (Together AI): together_ai/Qwen/Qwen3.6-Plus — 2026-12-18</title>
-      <link>https://help.aliyun.com/zh/model-studio/models</link>
-      <guid isPermaLink="false">together::together_ai/Qwen/Qwen3.6-Plus::2026-12-18</guid>
-      <description>Shutdown: 2026-12-18 (0 days remaining). Recommended replacement: qwen3-coder / qwen-plus (latest). Update legacy Qwen snapshots to the current Qwen3 GA models.</description>
-    </item>
-    <item>
-      <title>[CRITICAL] Qwen (Together AI): together_ai/Qwen/Qwen3.7-Max — 2026-12-18</title>
-      <link>https://help.aliyun.com/zh/model-studio/models</link>
-      <guid isPermaLink="false">together::together_ai/Qwen/Qwen3.7-Max::2026-12-18</guid>
-      <description>Shutdown: 2026-12-18 (0 days remaining). Recommended replacement: qwen3-coder / qwen-plus (latest). Update legacy Qwen snapshots to the current Qwen3 GA models.</description>
-    </item>
-    <item>
-      <title>[CRITICAL] Qwen (Together AI): together_ai/Qwen/Qwen3.7-Plus — 2026-12-18</title>
-      <link>https://help.aliyun.com/zh/model-studio/models</link>
-      <guid isPermaLink="false">together::together_ai/Qwen/Qwen3.7-Plus::2026-12-18</guid>
-      <description>Shutdown: 2026-12-18 (0 days remaining). Recommended replacement: qwen3-coder / qwen-plus (latest). Update legacy Qwen snapshots to the current Qwen3 GA models.</description>
-    </item>
-    <item>
-      <title>[CRITICAL] Qwen (Together AI): together_ai/Qwen/Qwen3.8-Flash — 2026-12-18</title>
-      <link>https://help.aliyun.com/zh/model-studio/models</link>
-      <guid isPermaLink="false">together::together_ai/Qwen/Qwen3.8-Flash::2026-12-18</guid>
-      <description>Shutdown: 2026-12-18 (0 days remaining). Recommended replacement: qwen3-coder / qwen-plus (latest). Update legacy Qwen snapshots to the current Qwen3 GA models.</description>
-    </item>
-    <item>
-      <title>[CRITICAL] Qwen (Together AI): together_ai/Qwen/Qwen4-Max — 2026-12-18</title>
-      <link>https://help.aliyun.com/zh/model-studio/models</link>
-      <guid isPermaLink="false">together::together_ai/Qwen/Qwen4-Max::2026-12-18</guid>
-      <description>Shutdown: 2026-12-18 (0 days remaining). Recommended replacement: qwen3-coder / qwen-plus (latest). Update legacy Qwen snapshots to the current Qwen3 GA models.</description>
-    </item>
-    <item>
-      <title>[CRITICAL] Together Ai (Together AI): together_ai/ByteDance-Seed/Seedream-3.0 — 2026-12-18</title>
+      <title>[CRITICAL] Abliteration (Direct API): abliteration/abliterated-model-large — 2026-12-24</title>
       <link>https://openrouter.ai/models</link>
-      <guid isPermaLink="false">together::together_ai/ByteDance-Seed/Seedream-3.0::2026-12-18</guid>
-      <description>Shutdown: 2026-12-18 (0 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
+      <guid isPermaLink="false">direct::abliteration/abliterated-model-large::2026-12-24</guid>
+      <description>Shutdown: 2026-12-24 (5 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
     </item>
     <item>
-      <title>[CRITICAL] Together Ai (Together AI): together_ai/ByteDance-Seed/Seedream-4.0 — 2026-12-18</title>
+      <title>[CRITICAL] Crusoe (Direct API): crusoe/zai-org/GLM-5.3 — 2026-12-24</title>
       <link>https://openrouter.ai/models</link>
-      <guid isPermaLink="false">together::together_ai/ByteDance-Seed/Seedream-4.0::2026-12-18</guid>
-      <description>Shutdown: 2026-12-18 (0 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
+      <guid isPermaLink="false">direct::crusoe/zai-org/GLM-5.3::2026-12-24</guid>
+      <description>Shutdown: 2026-12-24 (5 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
     </item>
     <item>
-      <title>[CRITICAL] Together Ai (Together AI): together_ai/ByteDance/Seedream-5.0-lite — 2026-12-18</title>
+      <title>[CRITICAL] Thinkingmachines (OpenRouter): thinkingmachines/inkling-small — 2026-12-24</title>
       <link>https://openrouter.ai/models</link>
-      <guid isPermaLink="false">together::together_ai/ByteDance/Seedream-5.0-lite::2026-12-18</guid>
-      <description>Shutdown: 2026-12-18 (0 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
+      <guid isPermaLink="false">openrouter::thinkingmachines/inkling-small::2026-12-24</guid>
+      <description>Shutdown: 2026-12-24 (5 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
     </item>
     <item>
-      <title>[CRITICAL] Together Ai (Together AI): together_ai/RunDiffusion/Juggernaut-pro-flux — 2026-12-18</title>
+      <title>[CRITICAL] Anthropic (OpenRouter): anthropic/claude-opus-4.1:batch — 2026-12-28</title>
       <link>https://openrouter.ai/models</link>
-      <guid isPermaLink="false">together::together_ai/RunDiffusion/Juggernaut-pro-flux::2026-12-18</guid>
-      <description>Shutdown: 2026-12-18 (0 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
+      <guid isPermaLink="false">openrouter::anthropic/claude-opus-4.1:batch::2026-12-28</guid>
+      <description>Shutdown: 2026-12-28 (9 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
     </item>
     <item>
-      <title>[CRITICAL] Together Ai (Together AI): together_ai/Rundiffusion/Juggernaut-Lightning-Flux — 2026-12-18</title>
+      <title>[CRITICAL] Friendliai (Direct API): friendliai/zai-org/GLM-5.2 — 2026-12-28</title>
       <link>https://openrouter.ai/models</link>
-      <guid isPermaLink="false">together::together_ai/Rundiffusion/Juggernaut-Lightning-Flux::2026-12-18</guid>
-      <description>Shutdown: 2026-12-18 (0 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
+      <guid isPermaLink="false">direct::friendliai/zai-org/GLM-5.2::2026-12-28</guid>
+      <description>Shutdown: 2026-12-28 (9 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
     </item>
     <item>
-      <title>[CRITICAL] Together Ai (Together AI): together_ai/Wan-AI/Wan2.6-image — 2026-12-18</title>
+      <title>[CRITICAL] Google (OpenRouter): google/gemini-2.5-pro-preview — 2026-12-28</title>
       <link>https://openrouter.ai/models</link>
-      <guid isPermaLink="false">together::together_ai/Wan-AI/Wan2.6-image::2026-12-18</guid>
-      <description>Shutdown: 2026-12-18 (0 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
+      <guid isPermaLink="false">openrouter::google/gemini-2.5-pro-preview::2026-12-28</guid>
+      <description>Shutdown: 2026-12-28 (9 days remaining). Recommended replacement: gemini-3-pro / gemini-4-neon. Check thinking budget and structured output behavior on newer Gemini releases.</description>
     </item>
     <item>
-      <title>[CRITICAL] Together Ai (Together AI): together_ai/black-forest-labs/FLUX.1-kontext-max — 2026-12-18</title>
+      <title>[CRITICAL] Google (OpenRouter): google/gemini-3-pro-image-preview — 2026-12-28</title>
       <link>https://openrouter.ai/models</link>
-      <guid isPermaLink="false">together::together_ai/black-forest-labs/FLUX.1-kontext-max::2026-12-18</guid>
-      <description>Shutdown: 2026-12-18 (0 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
+      <guid isPermaLink="false">openrouter::google/gemini-3-pro-image-preview::2026-12-28</guid>
+      <description>Shutdown: 2026-12-28 (9 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
     </item>
     <item>
-      <title>[CRITICAL] Together Ai (Together AI): together_ai/black-forest-labs/FLUX.1-kontext-pro — 2026-12-18</title>
+      <title>[CRITICAL] Google (OpenRouter): google/gemini-3.1-flash-image-preview — 2026-12-28</title>
       <link>https://openrouter.ai/models</link>
-      <guid isPermaLink="false">together::together_ai/black-forest-labs/FLUX.1-kontext-pro::2026-12-18</guid>
-      <description>Shutdown: 2026-12-18 (0 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
+      <guid isPermaLink="false">openrouter::google/gemini-3.1-flash-image-preview::2026-12-28</guid>
+      <description>Shutdown: 2026-12-28 (9 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
     </item>
     <item>
-      <title>[CRITICAL] Together Ai (Together AI): together_ai/black-forest-labs/FLUX.1.1-pro — 2026-12-18</title>
+      <title>[CRITICAL] Google (OpenRouter): google/gemini-3.1-flash-lite-preview — 2026-12-28</title>
       <link>https://openrouter.ai/models</link>
-      <guid isPermaLink="false">together::together_ai/black-forest-labs/FLUX.1.1-pro::2026-12-18</guid>
-      <description>Shutdown: 2026-12-18 (0 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
+      <guid isPermaLink="false">openrouter::google/gemini-3.1-flash-lite-preview::2026-12-28</guid>
+      <description>Shutdown: 2026-12-28 (9 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
     </item>
     <item>
-      <title>[CRITICAL] Together Ai (Together AI): together_ai/black-forest-labs/FLUX.2-dev — 2026-12-18</title>
+      <title>[CRITICAL] Microsoft (OpenRouter): microsoft/phi-4 — 2026-12-31</title>
       <link>https://openrouter.ai/models</link>
-      <guid isPermaLink="false">together::together_ai/black-forest-labs/FLUX.2-dev::2026-12-18</guid>
-      <description>Shutdown: 2026-12-18 (0 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
+      <guid isPermaLink="false">openrouter::microsoft/phi-4::2026-12-31</guid>
+      <description>Shutdown: 2026-12-31 (12 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
     </item>
     <item>
-      <title>[CRITICAL] Together Ai (Together AI): together_ai/black-forest-labs/FLUX.2-flex — 2026-12-18</title>
+      <title>[CRITICAL] Mistral (Direct API): codestral/codestral-latest — 2026-12-31</title>
       <link>https://openrouter.ai/models</link>
-      <guid isPermaLink="false">together::together_ai/black-forest-labs/FLUX.2-flex::2026-12-18</guid>
-      <description>Shutdown: 2026-12-18 (0 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
+      <guid isPermaLink="false">direct::codestral/codestral-latest::2026-12-31</guid>
+      <description>Shutdown: 2026-12-31 (12 days remaining). Recommended replacement: codestral-latest / devstral-latest. Point to the latest Codestral or Devstral release for code completion and agentic coding.</description>
     </item>
     <item>
-      <title>[CRITICAL] Together Ai (Together AI): together_ai/black-forest-labs/FLUX.2-max — 2026-12-18</title>
+      <title>[CRITICAL] Mistral (Direct API): mistral/codestral-2508 — 2026-12-31</title>
       <link>https://openrouter.ai/models</link>
-      <guid isPermaLink="false">together::together_ai/black-forest-labs/FLUX.2-max::2026-12-18</guid>
-      <description>Shutdown: 2026-12-18 (0 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
+      <guid isPermaLink="false">direct::mistral/codestral-2508::2026-12-31</guid>
+      <description>Shutdown: 2026-12-31 (12 days remaining). Recommended replacement: codestral-latest / devstral-latest. Point to the latest Codestral or Devstral release for code completion and agentic coding.</description>
     </item>
     <item>
-      <title>[CRITICAL] Together Ai (Together AI): together_ai/black-forest-labs/FLUX.2-pro — 2026-12-18</title>
+      <title>[CRITICAL] Mistral (Direct API): mistral/codestral-latest — 2026-12-31</title>
       <link>https://openrouter.ai/models</link>
-      <guid isPermaLink="false">together::together_ai/black-forest-labs/FLUX.2-pro::2026-12-18</guid>
-      <description>Shutdown: 2026-12-18 (0 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
+      <guid isPermaLink="false">direct::mistral/codestral-latest::2026-12-31</guid>
+      <description>Shutdown: 2026-12-31 (12 days remaining). Recommended replacement: codestral-latest / devstral-latest. Point to the latest Codestral or Devstral release for code completion and agentic coding.</description>
     </item>
     <item>
-      <title>[CRITICAL] Together Ai (Together AI): together_ai/cartesia/sonic-3 — 2026-12-18</title>
+      <title>[CRITICAL] Mistral (Direct API): mistral/mistral-code-fim-latest — 2026-12-31</title>
       <link>https://openrouter.ai/models</link>
-      <guid isPermaLink="false">together::together_ai/cartesia/sonic-3::2026-12-18</guid>
-      <description>Shutdown: 2026-12-18 (0 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
+      <guid isPermaLink="false">direct::mistral/mistral-code-fim-latest::2026-12-31</guid>
+      <description>Shutdown: 2026-12-31 (12 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
+    </item>
+    <item>
+      <title>[CRITICAL] Mistral (Direct API): mistral/mistral-code-latest — 2026-12-31</title>
+      <link>https://openrouter.ai/models</link>
+      <guid isPermaLink="false">direct::mistral/mistral-code-latest::2026-12-31</guid>
+      <description>Shutdown: 2026-12-31 (12 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
+    </item>
+    <item>
+      <title>[CRITICAL] Mistral (OpenRouter): mistralai/codestral-2508 — 2026-12-31</title>
+      <link>https://openrouter.ai/models</link>
+      <guid isPermaLink="false">openrouter::mistralai/codestral-2508::2026-12-31</guid>
+      <description>Shutdown: 2026-12-31 (12 days remaining). Recommended replacement: codestral-latest / devstral-latest. Point to the latest Codestral or Devstral release for code completion and agentic coding.</description>
+    </item>
+    <item>
+      <title>[CRITICAL] Mistral (OpenRouter): mistralai/codestral-2508:batch — 2026-12-31</title>
+      <link>https://openrouter.ai/models</link>
+      <guid isPermaLink="false">openrouter::mistralai/codestral-2508:batch::2026-12-31</guid>
+      <description>Shutdown: 2026-12-31 (12 days remaining). Recommended replacement: codestral-latest / devstral-latest. Point to the latest Codestral or Devstral release for code completion and agentic coding.</description>
+    </item>
+    <item>
+      <title>[CRITICAL] Mistral (Direct API): text-completion-codestral/codestral-latest — 2026-12-31</title>
+      <link>https://openrouter.ai/models</link>
+      <guid isPermaLink="false">direct::text-completion-codestral/codestral-latest::2026-12-31</guid>
+      <description>Shutdown: 2026-12-31 (12 days remaining). Recommended replacement: codestral-latest / devstral-latest. Point to the latest Codestral or Devstral release for code completion and agentic coding.</description>
+    </item>
+    <item>
+      <title>[CRITICAL] Azure Ai (Azure AI): azure_ai/FLUX-1.1-pro — 2027-01-05</title>
+      <link>https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/model-retirements</link>
+      <guid isPermaLink="false">azure::azure_ai/FLUX-1.1-pro::2027-01-05</guid>
+      <description>Shutdown: 2027-01-05 (17 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
+    </item>
+    <item>
+      <title>[CRITICAL] Azure Ai (Azure AI): azure_ai/FLUX.1-Kontext-pro — 2027-01-05</title>
+      <link>https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/model-retirements</link>
+      <guid isPermaLink="false">azure::azure_ai/FLUX.1-Kontext-pro::2027-01-05</guid>
+      <description>Shutdown: 2027-01-05 (17 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
+    </item>
+    <item>
+      <title>[CRITICAL] OpenAI (Direct API): gpt-4o-mini-tts — 2027-01-06</title>
+      <link>https://platform.openai.com/docs/deprecations</link>
+      <guid isPermaLink="false">direct::gpt-4o-mini-tts::2027-01-06</guid>
+      <description>Shutdown: 2027-01-06 (18 days remaining). Recommended replacement: gpt-4.1-mini / gpt-5-mini. Drop-in replacement with lower latency and improved instruction following.</description>
+    </item>
+    <item>
+      <title>[CRITICAL] OpenAI (Direct API): gpt-4o-mini-tts-2025-03-20 — 2027-01-06</title>
+      <link>https://platform.openai.com/docs/deprecations</link>
+      <guid isPermaLink="false">direct::gpt-4o-mini-tts-2025-03-20::2027-01-06</guid>
+      <description>Shutdown: 2027-01-06 (18 days remaining). Recommended replacement: gpt-4.1-mini / gpt-5-mini. Drop-in replacement with lower latency and improved instruction following.</description>
+    </item>
+    <item>
+      <title>[CRITICAL] OpenAI (Direct API): gpt-4o-mini-tts-2025-12-15 — 2027-01-06</title>
+      <link>https://platform.openai.com/docs/deprecations</link>
+      <guid isPermaLink="false">direct::gpt-4o-mini-tts-2025-12-15::2027-01-06</guid>
+      <description>Shutdown: 2027-01-06 (18 days remaining). Recommended replacement: gpt-4.1-mini / gpt-5-mini. Drop-in replacement with lower latency and improved instruction following.</description>
+    </item>
+    <item>
+      <title>[CRITICAL] OpenAI (Direct API): tts-1 — 2027-01-06</title>
+      <link>https://platform.openai.com/docs/deprecations</link>
+      <guid isPermaLink="false">direct::tts-1::2027-01-06</guid>
+      <description>Shutdown: 2027-01-06 (18 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
+    </item>
+    <item>
+      <title>[CRITICAL] OpenAI (Direct API): tts-1-hd — 2027-01-06</title>
+      <link>https://platform.openai.com/docs/deprecations</link>
+      <guid isPermaLink="false">direct::tts-1-hd::2027-01-06</guid>
+      <description>Shutdown: 2027-01-06 (18 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
+    </item>
+    <item>
+      <title>[CRITICAL] Anthropic (AWS Bedrock): anthropic.claude-opus-4-1-20250805-v1:0 — 2027-01-08</title>
+      <link>https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html</link>
+      <guid isPermaLink="false">bedrock::anthropic.claude-opus-4-1-20250805-v1:0::2027-01-08</guid>
+      <description>Shutdown: 2027-01-08 (20 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
+    </item>
+    <item>
+      <title>[CRITICAL] Anthropic (OpenRouter): anthropic/claude-opus-4.1 — 2027-01-08</title>
+      <link>https://openrouter.ai/models</link>
+      <guid isPermaLink="false">openrouter::anthropic/claude-opus-4.1::2027-01-08</guid>
+      <description>Shutdown: 2027-01-08 (20 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
     </item>
   </channel>
 </rss>

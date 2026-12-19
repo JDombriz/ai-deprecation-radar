@@ -1,5 +1,335 @@
 [
   {
+    "date": "2026-12-19",
+    "updated_at": "2026-12-19T12:39:15Z",
+    "is_baseline": false,
+    "added": [
+      {
+        "uid": "azure::azure/gpt-live-1.1",
+        "id": "azure/gpt-live-1.1",
+        "name": "azure/gpt-live-1.1",
+        "provider": "OpenAI",
+        "platform": "Azure OpenAI",
+        "shutdown_date": "2027-02-19"
+      }
+    ],
+    "removed": [
+      {
+        "uid": "openrouter::z-ai/glm-4.5",
+        "id": "z-ai/glm-4.5",
+        "name": "Z.ai: GLM 4.5",
+        "provider": "Z.ai",
+        "platform": "OpenRouter",
+        "shutdown_date": "2026-12-31"
+      },
+      {
+        "uid": "openrouter::z-ai/glm-4.5v",
+        "id": "z-ai/glm-4.5v",
+        "name": "Z.ai: GLM 4.5V",
+        "provider": "Z.ai",
+        "platform": "OpenRouter",
+        "shutdown_date": "2026-12-31"
+      },
+      {
+        "uid": "openrouter::z-ai/glm-4.7",
+        "id": "z-ai/glm-4.7",
+        "name": "Z.ai: GLM 4.7",
+        "provider": "Z.ai",
+        "platform": "OpenRouter",
+        "shutdown_date": "2026-12-31"
+      }
+    ],
+    "date_changes": [],
+    "newly_retired": [
+      {
+        "uid": "direct::github_copilot/kimi-k3",
+        "id": "github_copilot/kimi-k3",
+        "name": "github_copilot/kimi-k3",
+        "provider": "Github Copilot",
+        "platform": "Direct API",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "direct::github_copilot/mai-code-1.1-flash",
+        "id": "github_copilot/mai-code-1.1-flash",
+        "name": "github_copilot/mai-code-1.1-flash",
+        "provider": "Github Copilot",
+        "platform": "Direct API",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/ByteDance-Seed/Seedream-3.0",
+        "id": "together_ai/ByteDance-Seed/Seedream-3.0",
+        "name": "together_ai/ByteDance-Seed/Seedream-3.0",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/ByteDance-Seed/Seedream-4.0",
+        "id": "together_ai/ByteDance-Seed/Seedream-4.0",
+        "name": "together_ai/ByteDance-Seed/Seedream-4.0",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/ByteDance/Seedream-5.0-lite",
+        "id": "together_ai/ByteDance/Seedream-5.0-lite",
+        "name": "together_ai/ByteDance/Seedream-5.0-lite",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/Qwen/Qwen-Image",
+        "id": "together_ai/Qwen/Qwen-Image",
+        "name": "together_ai/Qwen/Qwen-Image",
+        "provider": "Qwen",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/Qwen/Qwen-Image-2.0",
+        "id": "together_ai/Qwen/Qwen-Image-2.0",
+        "name": "together_ai/Qwen/Qwen-Image-2.0",
+        "provider": "Qwen",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/Qwen/Qwen-Image-2.0-Pro",
+        "id": "together_ai/Qwen/Qwen-Image-2.0-Pro",
+        "name": "together_ai/Qwen/Qwen-Image-2.0-Pro",
+        "provider": "Qwen",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/Qwen/Qwen3.6-Plus",
+        "id": "together_ai/Qwen/Qwen3.6-Plus",
+        "name": "together_ai/Qwen/Qwen3.6-Plus",
+        "provider": "Qwen",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/Qwen/Qwen3.7-Max",
+        "id": "together_ai/Qwen/Qwen3.7-Max",
+        "name": "together_ai/Qwen/Qwen3.7-Max",
+        "provider": "Qwen",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/Qwen/Qwen3.7-Plus",
+        "id": "together_ai/Qwen/Qwen3.7-Plus",
+        "name": "together_ai/Qwen/Qwen3.7-Plus",
+        "provider": "Qwen",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/Qwen/Qwen3.8-Flash",
+        "id": "together_ai/Qwen/Qwen3.8-Flash",
+        "name": "together_ai/Qwen/Qwen3.8-Flash",
+        "provider": "Qwen",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/Qwen/Qwen4-Max",
+        "id": "together_ai/Qwen/Qwen4-Max",
+        "name": "together_ai/Qwen/Qwen4-Max",
+        "provider": "Qwen",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/RunDiffusion/Juggernaut-pro-flux",
+        "id": "together_ai/RunDiffusion/Juggernaut-pro-flux",
+        "name": "together_ai/RunDiffusion/Juggernaut-pro-flux",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/Rundiffusion/Juggernaut-Lightning-Flux",
+        "id": "together_ai/Rundiffusion/Juggernaut-Lightning-Flux",
+        "name": "together_ai/Rundiffusion/Juggernaut-Lightning-Flux",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/Wan-AI/Wan2.6-image",
+        "id": "together_ai/Wan-AI/Wan2.6-image",
+        "name": "together_ai/Wan-AI/Wan2.6-image",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/black-forest-labs/FLUX.1-kontext-max",
+        "id": "together_ai/black-forest-labs/FLUX.1-kontext-max",
+        "name": "together_ai/black-forest-labs/FLUX.1-kontext-max",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/black-forest-labs/FLUX.1-kontext-pro",
+        "id": "together_ai/black-forest-labs/FLUX.1-kontext-pro",
+        "name": "together_ai/black-forest-labs/FLUX.1-kontext-pro",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/black-forest-labs/FLUX.1.1-pro",
+        "id": "together_ai/black-forest-labs/FLUX.1.1-pro",
+        "name": "together_ai/black-forest-labs/FLUX.1.1-pro",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/black-forest-labs/FLUX.2-dev",
+        "id": "together_ai/black-forest-labs/FLUX.2-dev",
+        "name": "together_ai/black-forest-labs/FLUX.2-dev",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/black-forest-labs/FLUX.2-flex",
+        "id": "together_ai/black-forest-labs/FLUX.2-flex",
+        "name": "together_ai/black-forest-labs/FLUX.2-flex",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/black-forest-labs/FLUX.2-max",
+        "id": "together_ai/black-forest-labs/FLUX.2-max",
+        "name": "together_ai/black-forest-labs/FLUX.2-max",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/black-forest-labs/FLUX.2-pro",
+        "id": "together_ai/black-forest-labs/FLUX.2-pro",
+        "name": "together_ai/black-forest-labs/FLUX.2-pro",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/cartesia/sonic-3",
+        "id": "together_ai/cartesia/sonic-3",
+        "name": "together_ai/cartesia/sonic-3",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/google/flash-image-2.5",
+        "id": "together_ai/google/flash-image-2.5",
+        "name": "together_ai/google/flash-image-2.5",
+        "provider": "Google",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/google/flash-image-3.1",
+        "id": "together_ai/google/flash-image-3.1",
+        "name": "together_ai/google/flash-image-3.1",
+        "provider": "Google",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/google/flash-image-3.1-lite",
+        "id": "together_ai/google/flash-image-3.1-lite",
+        "name": "together_ai/google/flash-image-3.1-lite",
+        "provider": "Google",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/google/gemini-3-pro-image",
+        "id": "together_ai/google/gemini-3-pro-image",
+        "name": "together_ai/google/gemini-3-pro-image",
+        "provider": "Google",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/ideogram/ideogram-3.0",
+        "id": "together_ai/ideogram/ideogram-3.0",
+        "name": "together_ai/ideogram/ideogram-3.0",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/ideogram/ideogram-4.0",
+        "id": "together_ai/ideogram/ideogram-4.0",
+        "name": "together_ai/ideogram/ideogram-4.0",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/openai/gpt-image-1.5",
+        "id": "together_ai/openai/gpt-image-1.5",
+        "name": "together_ai/openai/gpt-image-1.5",
+        "provider": "OpenAI",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/openai/gpt-image-2",
+        "id": "together_ai/openai/gpt-image-2",
+        "name": "together_ai/openai/gpt-image-2",
+        "provider": "OpenAI",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/prunaai/p-image-ideogram",
+        "id": "together_ai/prunaai/p-image-ideogram",
+        "name": "together_ai/prunaai/p-image-ideogram",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/reflection/Beam-1.0-501B-A23B",
+        "id": "together_ai/reflection/Beam-1.0-501B-A23B",
+        "name": "together_ai/reflection/Beam-1.0-501B-A23B",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      },
+      {
+        "uid": "together::together_ai/stabilityai/stable-diffusion-xl-base-1.0",
+        "id": "together_ai/stabilityai/stable-diffusion-xl-base-1.0",
+        "name": "together_ai/stabilityai/stable-diffusion-xl-base-1.0",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "shutdown_date": "2026-12-18"
+      }
+    ],
+    "stats": {
+      "added_count": 1,
+      "removed_count": 3,
+      "date_changes_count": 0,
+      "newly_retired_count": 35
+    }
+  },
+  {
     "date": "2026-12-18",
     "updated_at": "2026-12-18T13:12:26Z",
     "is_baseline": false,
