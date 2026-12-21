@@ -1,5 +1,29 @@
 [
   {
+    "date": "2026-12-21",
+    "updated_at": "2026-12-21T15:57:40Z",
+    "is_baseline": false,
+    "added": [
+      {
+        "uid": "openrouter::moonshotai/kimi-k2.5",
+        "id": "moonshotai/kimi-k2.5",
+        "name": "MoonshotAI: Kimi K2.5",
+        "provider": "Moonshot",
+        "platform": "OpenRouter",
+        "shutdown_date": "2027-01-26"
+      }
+    ],
+    "removed": [],
+    "date_changes": [],
+    "newly_retired": [],
+    "stats": {
+      "added_count": 1,
+      "removed_count": 0,
+      "date_changes_count": 0,
+      "newly_retired_count": 0
+    }
+  },
+  {
     "date": "2026-12-20",
     "updated_at": "2026-12-20T12:45:11Z",
     "is_baseline": false,
