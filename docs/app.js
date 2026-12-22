@@ -604,7 +604,7 @@
           ? `$${d.oldPrice.toFixed(2)}/1M → <strong>$${d.newPrice.toFixed(2)}/1M</strong> (${d.pctDelta > 0 ? "+" : ""}${d.pctDelta}%)`
           : `<strong>$${d.newPrice.toFixed(2)}/1M</strong> blended (${state.lang === "es" ? "reemplazo" : "replacement"})`;
         const io = `$${Number(d.newModel.input_per_1m || 0).toFixed(2)} in / $${Number(d.newModel.output_per_1m || 0).toFixed(2)} out`;
-        return `<div class="audit-section"><h3>${title}</h3><div class="cross-alert-box"><div><strong>${escapeHtml(d.newModel.name)}</strong>: ${cmp}</div><div>${state.lang === "es" ? "Tarifa base:" : "Base rate:"} <span class="mono">${escapeHtml(io)}</span> per 1M tokens — <a href="https://jdombriz.github.io/llm-pricing-radar/" target="_blank" rel="noopener noreferrer">LLM Pricing Radar ↗</a></div></div></div>`;
+        return `<div class="audit-section"><h3>${title}</h3><div class="cross-alert-box"><div><strong>${escapeHtml(d.newModel.name)}</strong>: ${cmp}</div><div>${state.lang === "es" ? "Tarifa base:" : "Base rate:"} <span class="mono">${escapeHtml(io)}</span> ${state.lang === "es" ? "por 1M tokens" : "per 1M tokens"} — <a href="https://jdombriz.github.io/llm-pricing-radar/" target="_blank" rel="noopener noreferrer">LLM Pricing Radar ↗</a></div></div></div>`;
       })()}
     `;
 
