@@ -20,7 +20,7 @@ Automated daily tracker for AI model deprecation dates, shutdown countdowns, mul
   - Clickable traffic-light KPI cards (`Critical`, `Soon`, `Planned`, `Retired`, `Multi-Cloud Families`).
   - Side-by-side multi-cloud comparison showing extra grace days on AWS Bedrock, Azure OpenAI, or Vertex AI vs. direct APIs.
 - **100% Client-Side Stack Checker (`docs/checker.js`):** Paste model IDs, `.env`, JSON, YAML, or code snippets to generate a Markdown migration report, `.ics` calendar alerts, and shareable `?stack=...` URLs.
-- **Bilingual `EN | ES` + MP206 Dark/Light Theme:** Modular JS without bundlers (`i18n.js`, `charts.js`, `checker.js`, `app.js`), keyboard accessibility, `.ics` exports, and direct cross-links to [LLM Pricing Radar](https://jdombriz.github.io/llm-pricing-radar/) and [AI Atlas](https://jdombriz.github.io/ai-atlas/).
+- **Bilingual `EN | ES` + MP206 Dark/Light Theme:** Modular JS without bundlers (`i18n.js`, `charts.js`, `checker.js`, `app.js`), keyboard accessibility, `.ics` exports, and direct cross-links to [LLM Pricing Radar](https://jdombriz.github.io/llm-pricing-radar/), [AI Status Radar](https://jdombriz.github.io/ai-status-radar/), [AI News Radar](https://jdombriz.github.io/ai-news-radar/), and [AI Atlas](https://jdombriz.github.io/ai-atlas/).
 
 ## Open Data & RSS Endpoints
 
