@@ -1,5 +1,738 @@
 [
   {
+    "date": "2026-12-22",
+    "updated_at": "2026-12-22T14:29:11Z",
+    "is_baseline": false,
+    "added": [
+      {
+        "uid": "bedrock::global.moonshotai.kimi-k3",
+        "id": "global.moonshotai.kimi-k3",
+        "name": "global.moonshotai.kimi-k3",
+        "provider": "Other",
+        "platform": "AWS Bedrock",
+        "shutdown_date": "2027-01-30"
+      },
+      {
+        "uid": "bedrock::global.zai.glm-5.3",
+        "id": "global.zai.glm-5.3",
+        "name": "global.zai.glm-5.3",
+        "provider": "Other",
+        "platform": "AWS Bedrock",
+        "shutdown_date": "2027-01-30"
+      },
+      {
+        "uid": "bedrock::in.moonshotai.kimi-k3",
+        "id": "in.moonshotai.kimi-k3",
+        "name": "in.moonshotai.kimi-k3",
+        "provider": "Other",
+        "platform": "AWS Bedrock",
+        "shutdown_date": "2027-01-30"
+      },
+      {
+        "uid": "bedrock::moonshotai.kimi-k3",
+        "id": "moonshotai.kimi-k3",
+        "name": "moonshotai.kimi-k3",
+        "provider": "Other",
+        "platform": "AWS Bedrock",
+        "shutdown_date": "2027-01-30"
+      },
+      {
+        "uid": "bedrock::us.moonshotai.kimi-k3",
+        "id": "us.moonshotai.kimi-k3",
+        "name": "us.moonshotai.kimi-k3",
+        "provider": "Other",
+        "platform": "AWS Bedrock",
+        "shutdown_date": "2027-01-30"
+      },
+      {
+        "uid": "bedrock::us.zai.glm-5.3",
+        "id": "us.zai.glm-5.3",
+        "name": "us.zai.glm-5.3",
+        "provider": "Other",
+        "platform": "AWS Bedrock",
+        "shutdown_date": "2027-01-30"
+      },
+      {
+        "uid": "direct::fal_ai/decart/lucy-2-5/realtime",
+        "id": "fal_ai/decart/lucy-2-5/realtime",
+        "name": "fal_ai/decart/lucy-2-5/realtime",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2026-12-27"
+      },
+      {
+        "uid": "direct::fal_ai/decart/lucy-2-6/realtime",
+        "id": "fal_ai/decart/lucy-2-6/realtime",
+        "name": "fal_ai/decart/lucy-2-6/realtime",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2026-12-27"
+      },
+      {
+        "uid": "direct::fal_ai/decart/lucy-restyle",
+        "id": "fal_ai/decart/lucy-restyle",
+        "name": "fal_ai/decart/lucy-restyle",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2026-12-27"
+      },
+      {
+        "uid": "direct::fal_ai/decart/lucy2-vton/realtime",
+        "id": "fal_ai/decart/lucy2-vton/realtime",
+        "name": "fal_ai/decart/lucy2-vton/realtime",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2026-12-27"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/creatify/aurora",
+        "id": "fal_ai/fal-ai/creatify/aurora",
+        "name": "fal_ai/fal-ai/creatify/aurora",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-03"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/krea-wan-14b/text-to-video",
+        "id": "fal_ai/fal-ai/krea-wan-14b/text-to-video",
+        "name": "fal_ai/fal-ai/krea-wan-14b/text-to-video",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/krea-wan-14b/video-to-video",
+        "id": "fal_ai/fal-ai/krea-wan-14b/video-to-video",
+        "name": "fal_ai/fal-ai/krea-wan-14b/video-to-video",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/wan-22-vace-fun-a14b/depth",
+        "id": "fal_ai/fal-ai/wan-22-vace-fun-a14b/depth",
+        "name": "fal_ai/fal-ai/wan-22-vace-fun-a14b/depth",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/wan-22-vace-fun-a14b/inpainting",
+        "id": "fal_ai/fal-ai/wan-22-vace-fun-a14b/inpainting",
+        "name": "fal_ai/fal-ai/wan-22-vace-fun-a14b/inpainting",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/wan-22-vace-fun-a14b/outpainting",
+        "id": "fal_ai/fal-ai/wan-22-vace-fun-a14b/outpainting",
+        "name": "fal_ai/fal-ai/wan-22-vace-fun-a14b/outpainting",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/wan-22-vace-fun-a14b/reframe",
+        "id": "fal_ai/fal-ai/wan-22-vace-fun-a14b/reframe",
+        "name": "fal_ai/fal-ai/wan-22-vace-fun-a14b/reframe",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/wan-i2v-lora",
+        "id": "fal_ai/fal-ai/wan-i2v-lora",
+        "name": "fal_ai/fal-ai/wan-i2v-lora",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/wan-pro/image-to-video",
+        "id": "fal_ai/fal-ai/wan-pro/image-to-video",
+        "name": "fal_ai/fal-ai/wan-pro/image-to-video",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/wan-t2v-lora",
+        "id": "fal_ai/fal-ai/wan-t2v-lora",
+        "name": "fal_ai/fal-ai/wan-t2v-lora",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/wan-vace-14b",
+        "id": "fal_ai/fal-ai/wan-vace-14b",
+        "name": "fal_ai/fal-ai/wan-vace-14b",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/wan-vace-14b/depth",
+        "id": "fal_ai/fal-ai/wan-vace-14b/depth",
+        "name": "fal_ai/fal-ai/wan-vace-14b/depth",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/wan-vace-14b/inpainting",
+        "id": "fal_ai/fal-ai/wan-vace-14b/inpainting",
+        "name": "fal_ai/fal-ai/wan-vace-14b/inpainting",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/wan-vace-14b/outpainting",
+        "id": "fal_ai/fal-ai/wan-vace-14b/outpainting",
+        "name": "fal_ai/fal-ai/wan-vace-14b/outpainting",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/wan-vace-14b/pose",
+        "id": "fal_ai/fal-ai/wan-vace-14b/pose",
+        "name": "fal_ai/fal-ai/wan-vace-14b/pose",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/wan-vace-14b/reframe",
+        "id": "fal_ai/fal-ai/wan-vace-14b/reframe",
+        "name": "fal_ai/fal-ai/wan-vace-14b/reframe",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/wan-vace-apps/long-reframe",
+        "id": "fal_ai/fal-ai/wan-vace-apps/long-reframe",
+        "name": "fal_ai/fal-ai/wan-vace-apps/long-reframe",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/wan-vace-apps/video-edit",
+        "id": "fal_ai/fal-ai/wan-vace-apps/video-edit",
+        "name": "fal_ai/fal-ai/wan-vace-apps/video-edit",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/wan/v2.2-14b/animate/move",
+        "id": "fal_ai/fal-ai/wan/v2.2-14b/animate/move",
+        "name": "fal_ai/fal-ai/wan/v2.2-14b/animate/move",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/wan/v2.2-14b/animate/replace",
+        "id": "fal_ai/fal-ai/wan/v2.2-14b/animate/replace",
+        "name": "fal_ai/fal-ai/wan/v2.2-14b/animate/replace",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/wan/v2.2-14b/speech-to-video",
+        "id": "fal_ai/fal-ai/wan/v2.2-14b/speech-to-video",
+        "name": "fal_ai/fal-ai/wan/v2.2-14b/speech-to-video",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/wan/v2.2-5b/image-to-video",
+        "id": "fal_ai/fal-ai/wan/v2.2-5b/image-to-video",
+        "name": "fal_ai/fal-ai/wan/v2.2-5b/image-to-video",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/wan/v2.2-5b/text-to-image",
+        "id": "fal_ai/fal-ai/wan/v2.2-5b/text-to-image",
+        "name": "fal_ai/fal-ai/wan/v2.2-5b/text-to-image",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/wan/v2.2-5b/text-to-video",
+        "id": "fal_ai/fal-ai/wan/v2.2-5b/text-to-video",
+        "name": "fal_ai/fal-ai/wan/v2.2-5b/text-to-video",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/wan/v2.2-a14b/image-to-image",
+        "id": "fal_ai/fal-ai/wan/v2.2-a14b/image-to-image",
+        "name": "fal_ai/fal-ai/wan/v2.2-a14b/image-to-image",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/wan/v2.2-a14b/image-to-video",
+        "id": "fal_ai/fal-ai/wan/v2.2-a14b/image-to-video",
+        "name": "fal_ai/fal-ai/wan/v2.2-a14b/image-to-video",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/wan/v2.2-a14b/image-to-video/lora",
+        "id": "fal_ai/fal-ai/wan/v2.2-a14b/image-to-video/lora",
+        "name": "fal_ai/fal-ai/wan/v2.2-a14b/image-to-video/lora",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/wan/v2.2-a14b/text-to-image",
+        "id": "fal_ai/fal-ai/wan/v2.2-a14b/text-to-image",
+        "name": "fal_ai/fal-ai/wan/v2.2-a14b/text-to-image",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/wan/v2.2-a14b/text-to-image/lora",
+        "id": "fal_ai/fal-ai/wan/v2.2-a14b/text-to-image/lora",
+        "name": "fal_ai/fal-ai/wan/v2.2-a14b/text-to-image/lora",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/wan/v2.2-a14b/text-to-video",
+        "id": "fal_ai/fal-ai/wan/v2.2-a14b/text-to-video",
+        "name": "fal_ai/fal-ai/wan/v2.2-a14b/text-to-video",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/wan/v2.2-a14b/text-to-video/lora",
+        "id": "fal_ai/fal-ai/wan/v2.2-a14b/text-to-video/lora",
+        "name": "fal_ai/fal-ai/wan/v2.2-a14b/text-to-video/lora",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      },
+      {
+        "uid": "direct::fal_ai/fal-ai/wan/v2.2-a14b/video-to-video",
+        "id": "fal_ai/fal-ai/wan/v2.2-a14b/video-to-video",
+        "name": "fal_ai/fal-ai/wan/v2.2-a14b/video-to-video",
+        "provider": "Fal Ai",
+        "platform": "Direct API",
+        "shutdown_date": "2027-01-04"
+      }
+    ],
+    "removed": [],
+    "date_changes": [
+      {
+        "uid": "direct::wandb/deepseek-ai/DeepSeek-V3.1",
+        "id": "wandb/deepseek-ai/DeepSeek-V3.1",
+        "name": "wandb/deepseek-ai/DeepSeek-V3.1",
+        "provider": "DeepSeek",
+        "platform": "Direct API",
+        "old_shutdown_date": "2027-01-11",
+        "new_shutdown_date": "2026-12-21",
+        "delta_days": -21,
+        "direction": "accelerated"
+      },
+      {
+        "uid": "together::together_ai/ByteDance-Seed/Seedream-3.0",
+        "id": "together_ai/ByteDance-Seed/Seedream-3.0",
+        "name": "together_ai/ByteDance-Seed/Seedream-3.0",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/ByteDance-Seed/Seedream-4.0",
+        "id": "together_ai/ByteDance-Seed/Seedream-4.0",
+        "name": "together_ai/ByteDance-Seed/Seedream-4.0",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/ByteDance/Seedream-5.0-lite",
+        "id": "together_ai/ByteDance/Seedream-5.0-lite",
+        "name": "together_ai/ByteDance/Seedream-5.0-lite",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/Qwen/Qwen-Image",
+        "id": "together_ai/Qwen/Qwen-Image",
+        "name": "together_ai/Qwen/Qwen-Image",
+        "provider": "Qwen",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/Qwen/Qwen-Image-2.0",
+        "id": "together_ai/Qwen/Qwen-Image-2.0",
+        "name": "together_ai/Qwen/Qwen-Image-2.0",
+        "provider": "Qwen",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/Qwen/Qwen-Image-2.0-Pro",
+        "id": "together_ai/Qwen/Qwen-Image-2.0-Pro",
+        "name": "together_ai/Qwen/Qwen-Image-2.0-Pro",
+        "provider": "Qwen",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/Qwen/Qwen3.6-Plus",
+        "id": "together_ai/Qwen/Qwen3.6-Plus",
+        "name": "together_ai/Qwen/Qwen3.6-Plus",
+        "provider": "Qwen",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/Qwen/Qwen3.7-Max",
+        "id": "together_ai/Qwen/Qwen3.7-Max",
+        "name": "together_ai/Qwen/Qwen3.7-Max",
+        "provider": "Qwen",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/Qwen/Qwen3.7-Plus",
+        "id": "together_ai/Qwen/Qwen3.7-Plus",
+        "name": "together_ai/Qwen/Qwen3.7-Plus",
+        "provider": "Qwen",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/Qwen/Qwen3.8-Flash",
+        "id": "together_ai/Qwen/Qwen3.8-Flash",
+        "name": "together_ai/Qwen/Qwen3.8-Flash",
+        "provider": "Qwen",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/Qwen/Qwen4-Max",
+        "id": "together_ai/Qwen/Qwen4-Max",
+        "name": "together_ai/Qwen/Qwen4-Max",
+        "provider": "Qwen",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/RunDiffusion/Juggernaut-pro-flux",
+        "id": "together_ai/RunDiffusion/Juggernaut-pro-flux",
+        "name": "together_ai/RunDiffusion/Juggernaut-pro-flux",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/Rundiffusion/Juggernaut-Lightning-Flux",
+        "id": "together_ai/Rundiffusion/Juggernaut-Lightning-Flux",
+        "name": "together_ai/Rundiffusion/Juggernaut-Lightning-Flux",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/Wan-AI/Wan2.6-image",
+        "id": "together_ai/Wan-AI/Wan2.6-image",
+        "name": "together_ai/Wan-AI/Wan2.6-image",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/black-forest-labs/FLUX.1-kontext-max",
+        "id": "together_ai/black-forest-labs/FLUX.1-kontext-max",
+        "name": "together_ai/black-forest-labs/FLUX.1-kontext-max",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/black-forest-labs/FLUX.1-kontext-pro",
+        "id": "together_ai/black-forest-labs/FLUX.1-kontext-pro",
+        "name": "together_ai/black-forest-labs/FLUX.1-kontext-pro",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/black-forest-labs/FLUX.1.1-pro",
+        "id": "together_ai/black-forest-labs/FLUX.1.1-pro",
+        "name": "together_ai/black-forest-labs/FLUX.1.1-pro",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/black-forest-labs/FLUX.2-dev",
+        "id": "together_ai/black-forest-labs/FLUX.2-dev",
+        "name": "together_ai/black-forest-labs/FLUX.2-dev",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/black-forest-labs/FLUX.2-flex",
+        "id": "together_ai/black-forest-labs/FLUX.2-flex",
+        "name": "together_ai/black-forest-labs/FLUX.2-flex",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/black-forest-labs/FLUX.2-max",
+        "id": "together_ai/black-forest-labs/FLUX.2-max",
+        "name": "together_ai/black-forest-labs/FLUX.2-max",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/black-forest-labs/FLUX.2-pro",
+        "id": "together_ai/black-forest-labs/FLUX.2-pro",
+        "name": "together_ai/black-forest-labs/FLUX.2-pro",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/cartesia/sonic-3",
+        "id": "together_ai/cartesia/sonic-3",
+        "name": "together_ai/cartesia/sonic-3",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/google/flash-image-2.5",
+        "id": "together_ai/google/flash-image-2.5",
+        "name": "together_ai/google/flash-image-2.5",
+        "provider": "Google",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/google/flash-image-3.1",
+        "id": "together_ai/google/flash-image-3.1",
+        "name": "together_ai/google/flash-image-3.1",
+        "provider": "Google",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/google/flash-image-3.1-lite",
+        "id": "together_ai/google/flash-image-3.1-lite",
+        "name": "together_ai/google/flash-image-3.1-lite",
+        "provider": "Google",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/google/gemini-3-pro-image",
+        "id": "together_ai/google/gemini-3-pro-image",
+        "name": "together_ai/google/gemini-3-pro-image",
+        "provider": "Google",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/ideogram/ideogram-3.0",
+        "id": "together_ai/ideogram/ideogram-3.0",
+        "name": "together_ai/ideogram/ideogram-3.0",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/ideogram/ideogram-4.0",
+        "id": "together_ai/ideogram/ideogram-4.0",
+        "name": "together_ai/ideogram/ideogram-4.0",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/openai/gpt-image-1.5",
+        "id": "together_ai/openai/gpt-image-1.5",
+        "name": "together_ai/openai/gpt-image-1.5",
+        "provider": "OpenAI",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/openai/gpt-image-2",
+        "id": "together_ai/openai/gpt-image-2",
+        "name": "together_ai/openai/gpt-image-2",
+        "provider": "OpenAI",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/prunaai/p-image-ideogram",
+        "id": "together_ai/prunaai/p-image-ideogram",
+        "name": "together_ai/prunaai/p-image-ideogram",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      },
+      {
+        "uid": "together::together_ai/stabilityai/stable-diffusion-xl-base-1.0",
+        "id": "together_ai/stabilityai/stable-diffusion-xl-base-1.0",
+        "name": "together_ai/stabilityai/stable-diffusion-xl-base-1.0",
+        "provider": "Together Ai",
+        "platform": "Together AI",
+        "old_shutdown_date": "2026-12-18",
+        "new_shutdown_date": "2027-01-04",
+        "delta_days": 17,
+        "direction": "extended"
+      }
+    ],
+    "newly_retired": [
+      {
+        "uid": "direct::wandb/deepseek-ai/DeepSeek-V3.1",
+        "id": "wandb/deepseek-ai/DeepSeek-V3.1",
+        "name": "wandb/deepseek-ai/DeepSeek-V3.1",
+        "provider": "DeepSeek",
+        "platform": "Direct API",
+        "shutdown_date": "2026-12-21"
+      },
+      {
+        "uid": "direct::wandb/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B",
+        "id": "wandb/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B",
+        "name": "wandb/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B",
+        "provider": "Wandb",
+        "platform": "Direct API",
+        "shutdown_date": "2026-12-21"
+      }
+    ],
+    "stats": {
+      "added_count": 42,
+      "removed_count": 0,
+      "date_changes_count": 33,
+      "newly_retired_count": 2
+    }
+  },
+  {
     "date": "2026-12-21",
     "updated_at": "2026-12-21T15:57:40Z",
     "is_baseline": false,
