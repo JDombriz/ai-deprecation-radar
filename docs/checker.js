@@ -81,18 +81,25 @@
     return { tokens, alerts };
   }
 
-  function buildMarkdownReport(scanResult) {
+  function buildMarkdownReport(scanResult, costLookup) {
+    const hasCost = typeof costLookup === "function";
     const lines = [
       "# AI Deprecation Radar — Stack Migration Audit",
       "",
       `Scanned tokens: **${scanResult.tokens.length}** | Matched lifecycle alerts: **${scanResult.alerts.length}**`,
       "",
-      "| Token | Matched ID | Platform | Status | Shutdown | Replacement |",
-      "|:--|:--|:--|:--|:--|:--|",
+      hasCost
+        ? "| Token | Matched ID | Platform | Status | Shutdown | Replacement | Est. Cost Delta |"
+        : "| Token | Matched ID | Platform | Status | Shutdown | Replacement |",
+      hasCost
+        ? "|:--|:--|:--|:--|:--|:--|:--|"
+        : "|:--|:--|:--|:--|:--|:--|",
     ];
     for (const { token, match } of scanResult.alerts) {
+      const delta = hasCost ? costLookup(match) : null;
+      const costCell = delta ? ` | ${delta.label}` : (hasCost ? " | —" : "");
       lines.push(
-        `| \`${token}\` | \`${match.id}\` | ${match.platform} | ${match.urgency.toUpperCase()} | ${match.shutdown_date} | \`${match.replacement_model}\` |`
+        `| \`${token}\` | \`${match.id}\` | ${match.platform} | ${match.urgency.toUpperCase()} | ${match.shutdown_date} | \`${match.replacement_model}\`${costCell} |`
       );
     }
     return lines.join("\n");
