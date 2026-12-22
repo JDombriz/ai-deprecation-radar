@@ -9,10 +9,27 @@
   <link rel="alternate" type="application/rss+xml" title="AI Deprecation Radar RSS" href="data/feed.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
+  <nav class="suite-bar" aria-label="AI Radar Suite">
+    <div class="suite-inner">
+      <div class="suite-left">
+        <span class="suite-brand">JDOMBRIZ · AI RADAR</span>
+        <div class="suite-tabs">
+          <a class="suite-tab" href="https://jdombriz.github.io/ai-news-radar/" target="_blank" rel="noopener noreferrer">News Radar ↗</a>
+          <a class="suite-tab" href="https://jdombriz.github.io/llm-pricing-radar/" target="_blank" rel="noopener noreferrer">Pricing Radar ↗</a>
+          <a class="suite-tab active" aria-current="page" href="https://jdombriz.github.io/ai-deprecation-radar/">Deprecation Radar</a>
+          <a class="suite-tab" href="https://jdombriz.github.io/ai-status-radar/" target="_blank" rel="noopener noreferrer">Status Radar ↗</a>
+          <a class="suite-tab" href="https://jdombriz.github.io/ai-atlas/" target="_blank" rel="noopener noreferrer">AI Atlas ↗</a>
+        </div>
+      </div>
+      <div class="suite-right">
+        <a class="suite-repo-link" href="https://github.com/JDombriz/ai-deprecation-radar" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </nav>
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand">
@@ -46,14 +63,6 @@
             <a href="data/feed.xml" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">feed.xml <span>RSS</span></a>
           </div>
         </details>
-
-        <a href="https://jdombriz.github.io/llm-pricing-radar/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="pricing_radar_link">Pricing Radar ↗</a>
-        <a href="https://jdombriz.github.io/ai-status-radar/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Status Radar ↗</a>
-        <a href="https://jdombriz.github.io/ai-news-radar/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">News Radar ↗</a>
-
-        <a href="https://github.com/JDombriz/ai-deprecation-radar" target="_blank" rel="noopener noreferrer" class="btn btn-repo btn-sm">
-          <span data-i18n="github_repo">GitHub Repo ↗</span>
-        </a>
 
         <div class="lang-segmented" role="group" aria-label="Language">
           <button id="lang-en" type="button" class="lang-seg-btn active" data-lang="en">EN</button>
