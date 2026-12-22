@@ -39,6 +39,7 @@
     sortDir: "asc",
     lastScanResult: null,
     modalModel: null,
+    crossPricing: null,
   };
 
   let lastFocusedBeforeModal = null;
@@ -172,13 +173,14 @@
   }
 
   function initLang() {
-    state.lang = safeStorageGet("adr-lang") || "en";
+    state.lang = safeStorageGet("ai-radar-suite-lang") || safeStorageGet("adr-lang") || "en";
     applyStaticI18n();
     document.querySelectorAll(".lang-seg-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const nextLang = btn.dataset.lang;
         if (!nextLang || nextLang === state.lang) return;
         state.lang = nextLang;
+        safeStorageSet("ai-radar-suite-lang", state.lang);
         safeStorageSet("adr-lang", state.lang);
         applyStaticI18n();
         if (state.latest) {
@@ -271,6 +273,83 @@
     });
   }
 
+
+  function normPriceKey(rawId) {
+    return String(rawId || "")
+      .trim()
+      .toLowerCase()
+      .replace(/:(free|beta|extended|thinking|batch)$/, "")
+      .replace(/^(openai|anthropic|google|gemini|meta-llama|meta|mistralai|mistral|deepseek|qwen|cohere|x-ai|amazon|bedrock\/anthropic\.|bedrock\/|azure_ai\/|azure\/|vertex_ai\/|openrouter\/)\/?/, "")
+      .replace(/@default$/, "")
+      .replace(/[^a-z0-9._-]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+
+  function lookupPriceModel(rawText) {
+    if (!state.crossPricing || !rawText) return null;
+    const raw = String(rawText).trim();
+    if (/^check provider/i.test(raw)) return null;
+    const direct = state.crossPricing.get(raw.toLowerCase());
+    if (direct) return direct;
+    const norm = state.crossPricing.get(normPriceKey(raw));
+    if (norm) return norm;
+    const tokens = raw.match(/[a-zA-Z0-9][a-zA-Z0-9._/-]{3,}/g) || [];
+    for (const tok of tokens) {
+      const m = state.crossPricing.get(tok.toLowerCase()) || state.crossPricing.get(normPriceKey(tok));
+      if (m) return m;
+    }
+    return null;
+  }
+
+  function getMigrationCostDelta(model) {
+    if (!state.crossPricing || !model) return null;
+    const replModel = lookupPriceModel(model.replacement_model);
+    if (!replModel) return null;
+    const oldModel = lookupPriceModel(model.id) || lookupPriceModel(model.canonical_family);
+    const newPrice = Number(replModel.blended_per_1m || 0);
+    const newFmt = "$" + newPrice.toFixed(2) + "/1M";
+    if (oldModel && Number(oldModel.blended_per_1m || 0) > 0 && newPrice >= 0) {
+      const oldPrice = Number(oldModel.blended_per_1m);
+      const pct = Math.round(((newPrice - oldPrice) / oldPrice) * 100);
+      const sign = pct > 0 ? "+" : "";
+      return {
+        oldModel,
+        newModel: replModel,
+        oldPrice,
+        newPrice,
+        pctDelta: pct,
+        label: (pct !== 0 ? `${sign}${pct}% · ` : "~0% · ") + newFmt,
+      };
+    }
+    return { oldModel: null, newModel: replModel, oldPrice: null, newPrice, pctDelta: null, label: newFmt };
+  }
+
+  async function loadCrossPricingData() {
+    if (!/^https?:$/.test(window.location.protocol)) return;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 5000);
+    try {
+      const resp = await fetch("/llm-pricing-radar/data/latest.json", { signal: ctrl.signal });
+      if (!resp.ok) return;
+      const pricing = await resp.json();
+      if (!pricing || !Array.isArray(pricing.models)) return;
+      const map = new Map();
+      for (const pm of pricing.models) {
+        const k1 = String(pm.id || "").toLowerCase();
+        const k2 = normPriceKey(pm.id);
+        if (k1 && !map.has(k1)) map.set(k1, pm);
+        if (k2 && !map.has(k2)) map.set(k2, pm);
+      }
+      state.crossPricing = map;
+      renderTable();
+      if (state.lastScanResult) renderCheckerResults(state.lastScanResult);
+    } catch (_e) {
+      // silent fallback
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   function renderTable() {
     const tbody = document.getElementById("models-tbody");
     const rows = getFilteredModels();
@@ -324,7 +403,7 @@
             <td>${urgencyBadge(m.urgency)}</td>
             <td class="mono">${escapeHtml(m.shutdown_date)}</td>
             <td class="num">${escapeHtml(formatCountdown(m.days_remaining))}</td>
-            <td class="truncate" title="${escapeHtml(m.replacement_model)}"><code>${escapeHtml(m.replacement_model)}</code></td>
+            <td class="truncate" title="${escapeHtml(m.replacement_model)}"><code>${escapeHtml(m.replacement_model)}</code>${(() => { const d = getMigrationCostDelta(m); if (!d) return ""; const cls = d.pctDelta !== null ? (d.pctDelta < 0 ? "cross-pill-save" : (d.pctDelta > 0 ? "cross-pill-up" : "cross-pill-muted")) : "cross-pill-muted"; return `<span class="cross-pill ${cls}" title="via LLM Pricing Radar">${escapeHtml(d.label)}</span>`; })()}</td>
             <td class="actions-cell">
               <button type="button" class="btn btn-ghost btn-xs row-ics-btn" data-uid="${escapeHtml(m.uid)}" title=".ics">${escapeHtml(t("btn_ics"))}</button>
             </td>
@@ -477,7 +556,7 @@
           <td>${escapeHtml(match.platform)}</td>
           <td>${urgencyBadge(match.urgency)}</td>
           <td class="mono">${escapeHtml(match.shutdown_date)}</td>
-          <td><code>${escapeHtml(match.replacement_model)}</code></td>
+          <td><code>${escapeHtml(match.replacement_model)}</code>${(() => { const d = getMigrationCostDelta(match); if (!d) return ""; const cls = d.pctDelta !== null ? (d.pctDelta < 0 ? "cross-pill-save" : (d.pctDelta > 0 ? "cross-pill-up" : "cross-pill-muted")) : "cross-pill-muted"; return `<span class="cross-pill ${cls}">${escapeHtml(d.label)}</span>`; })()}</td>
         </tr>
       `)
       .join("");
@@ -517,6 +596,16 @@
           <a href="${escapeHtml(model.pricing_radar_url)}" target="_blank" rel="noopener noreferrer" class="audit-source-link">${escapeHtml(t("modal_pricing_link"))}</a>
         </div>
       </div>
+      ${(() => {
+        const d = getMigrationCostDelta(model);
+        if (!d) return "";
+        const title = state.lang === "es" ? "Estimación de coste de migración (vía LLM Pricing Radar)" : "Migration Cost Estimate (via LLM Pricing Radar)";
+        const cmp = d.oldPrice !== null
+          ? `$${d.oldPrice.toFixed(2)}/1M → <strong>$${d.newPrice.toFixed(2)}/1M</strong> (${d.pctDelta > 0 ? "+" : ""}${d.pctDelta}%)`
+          : `<strong>$${d.newPrice.toFixed(2)}/1M</strong> blended (${state.lang === "es" ? "reemplazo" : "replacement"})`;
+        const io = `$${Number(d.newModel.input_per_1m || 0).toFixed(2)} in / $${Number(d.newModel.output_per_1m || 0).toFixed(2)} out`;
+        return `<div class="audit-section"><h3>${title}</h3><div class="cross-alert-box"><div><strong>${escapeHtml(d.newModel.name)}</strong>: ${cmp}</div><div>${state.lang === "es" ? "Tarifa base:" : "Base rate:"} <span class="mono">${escapeHtml(io)}</span> per 1M tokens — <a href="https://jdombriz.github.io/llm-pricing-radar/" target="_blank" rel="noopener noreferrer">LLM Pricing Radar ↗</a></div></div></div>`;
+      })()}
     `;
 
     document.getElementById("model-modal").hidden = false;
@@ -727,7 +816,7 @@
     document.getElementById("checker-copy-md-btn").addEventListener("click", async () => {
       if (!state.lastScanResult || !CHECKER.buildMarkdownReport) return;
       try {
-        await navigator.clipboard.writeText(CHECKER.buildMarkdownReport(state.lastScanResult));
+        await navigator.clipboard.writeText(CHECKER.buildMarkdownReport(state.lastScanResult, getMigrationCostDelta));
         const btn = document.getElementById("checker-copy-md-btn");
         btn.textContent = t("checker_copied");
         setTimeout(() => { btn.textContent = t("checker_copy_md"); }, 1600);
@@ -856,6 +945,7 @@
     renderCharts();
     bindEvents();
     renderTable();
+    loadCrossPricingData();
   }
 
   boot().catch((err) => {
