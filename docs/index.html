@@ -16,14 +16,18 @@
   <meta name="twitter:title" content="AI Deprecation Radar — Model Sunset &amp; Migration Tracker">
   <meta name="twitter:description" content="Automated daily tracker of AI model deprecation dates, multi-cloud sunset windows, migration cost deltas, and stack audits.">
   <meta name="twitter:image" content="https://jdombriz.github.io/ai-deprecation-radar/assets/og-card.png">
-  <link rel="icon" type="image/png" href="assets/logo.png">
+  <meta name="theme-color" content="#001C2B">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="AI Deprecation Radar RSS" href="data/feed.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
+  <div id="read-progress-bar" aria-hidden="true"><div id="read-progress-fill"></div></div>
   <nav class="suite-bar" aria-label="AI Radar Suite">
     <div class="suite-inner">
       <div class="suite-left">
@@ -45,7 +49,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand">
-        <img src="assets/logo.png" alt="AI Deprecation Radar logo" class="brand-logo" width="40" height="40">
+        <img src="assets/logo.svg" alt="AI Deprecation Radar logo" class="brand-logo" width="44" height="44">
         <div>
           <div class="brand-title-row">
             <h1>AI Deprecation Radar</h1>
@@ -81,7 +85,7 @@
           <button id="lang-es" type="button" class="lang-seg-btn" data-lang="es">ES</button>
         </div>
 
-        <button id="theme-toggle" type="button" class="btn btn-secondary btn-icon" aria-label="Toggle color theme" title="Toggle color theme">☀️</button>
+        <button id="theme-toggle" type="button" class="btn btn-secondary btn-icon" aria-label="Toggle color theme" title="Toggle color theme">☀</button>
       </div>
     </div>
   </header>
@@ -167,20 +171,15 @@
     <!-- Main Filterable Deprecation Table -->
     <section class="card table-card" aria-label="Deprecation Schedule">
       <div class="toolbar">
-        <div class="toolbar-row">
+        <div class="toolbar-row toolbar-primary-row">
           <input id="search-input" type="search" data-i18n-placeholder="search_placeholder" placeholder="Search model ID, family, or replacement..." aria-label="Search models">
-          <select id="platform-filter" aria-label="Filter by platform">
-            <option value="" data-i18n="all_platforms">All Platforms</option>
-          </select>
-          <select id="provider-filter" aria-label="Filter by provider">
-            <option value="" data-i18n="all_providers">All Providers</option>
-          </select>
-          <button id="export-90d-ics-btn" type="button" class="btn btn-secondary btn-sm">
-            <span aria-hidden="true">📅</span> <span data-i18n="export_90d_ics">Export Next 90d (.ics)</span>
-          </button>
-          <button id="share-view-btn" type="button" class="btn btn-secondary btn-sm">
-            <span aria-hidden="true">🔗</span> <span data-i18n="share_view">Share view</span>
-          </button>
+          <div class="toolbar-v3-actions">
+            <button id="btn-watchlist-filter" type="button" class="btn btn-secondary btn-sm">★ Watchlist (0)</button>
+            <button id="btn-export-watchlist" type="button" class="btn btn-ghost btn-sm" data-i18n="btn_export_plan">Export Plan (MD)</button>
+            <button id="btn-toggle-filters" type="button" class="btn btn-ghost btn-sm" aria-expanded="false" aria-controls="filters-secondary">Filters ▾</button>
+            <button id="clear-filters-btn" type="button" class="btn btn-ghost btn-sm" hidden data-i18n="clear_filters">Clear filters</button>
+            <span id="results-count" class="results-count mono">0 entries</span>
+          </div>
         </div>
 
         <div class="toolbar-row toolbar-filters">
@@ -191,16 +190,25 @@
             <button type="button" class="pill urg-btn" data-urgency="planned" data-i18n="filter_planned">Planned (&gt;90d)</button>
             <button type="button" class="pill urg-btn" data-urgency="retired" data-i18n="filter_retired">Retired</button>
           </div>
+        </div>
 
+        <div id="filters-secondary" class="toolbar-row">
+          <select id="platform-filter" aria-label="Filter by platform">
+            <option value="" data-i18n="all_platforms">All Platforms</option>
+          </select>
+          <select id="provider-filter" aria-label="Filter by provider">
+            <option value="" data-i18n="all_providers">All Providers</option>
+          </select>
           <label class="toggle-check">
             <input id="mc-only-toggle" type="checkbox">
             <span data-i18n="filter_multicloud_only">Multi-cloud only</span>
           </label>
-
-          <div class="toolbar-meta">
-            <button id="clear-filters-btn" type="button" class="btn btn-ghost btn-sm" hidden data-i18n="clear_filters">Clear filters</button>
-            <span id="results-count" class="results-count mono">0 entries</span>
-          </div>
+          <button id="export-90d-ics-btn" type="button" class="btn btn-secondary btn-sm">
+            <span aria-hidden="true">📅</span> <span data-i18n="export_90d_ics">Export Next 90d (.ics)</span>
+          </button>
+          <button id="share-view-btn" type="button" class="btn btn-secondary btn-sm">
+            <span aria-hidden="true">🔗</span> <span data-i18n="share_view">Share view</span>
+          </button>
         </div>
       </div>
 
@@ -327,7 +335,7 @@
     <div class="modal-dialog card brief-dialog">
       <div class="modal-header">
         <div class="brief-header-left">
-          <img src="assets/logo.png" alt="AI Deprecation Radar logo" class="brand-logo" width="38" height="38">
+          <img src="assets/logo.svg" alt="AI Deprecation Radar logo" class="brand-logo" width="38" height="38">
           <div>
             <h2 id="briefing-title" data-i18n="brief_title">Welcome to AI Deprecation Radar</h2>
             <p class="subtitle" data-i18n="brief_subtitle">Track model retirements across clouds before they break production</p>
@@ -368,7 +376,7 @@
     </div>
   </div>
 
-  <!-- Detail Modal -->
+  <!-- Detail Slide-Over Drawer -->
   <div id="model-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-dialog card">
       <div class="modal-header">
@@ -376,25 +384,59 @@
           <span id="modal-provider" class="badge badge-accent"></span>
           <h2 id="modal-title"></h2>
         </div>
-        <button id="modal-close" type="button" class="btn btn-ghost btn-sm" aria-label="Close modal">✕</button>
+        <div class="drawer-nav-bar">
+          <span id="drawer-pos" class="drawer-pos">—</span>
+          <button id="drawer-prev" type="button" class="btn btn-secondary btn-sm drawer-step-btn" aria-label="Previous entry" title="Previous (←)">←</button>
+          <button id="drawer-next" type="button" class="btn btn-secondary btn-sm drawer-step-btn" aria-label="Next entry" title="Next (→)">→</button>
+          <button id="modal-close" type="button" class="btn btn-ghost btn-sm" aria-label="Close drawer">✕</button>
+        </div>
       </div>
       <div class="modal-id-row">
         <code id="modal-id"></code>
         <div class="modal-id-actions">
+          <button id="drawer-star-btn" type="button" class="btn btn-secondary btn-sm">☆ Watch</button>
           <button id="modal-ics-btn" type="button" class="btn btn-repo btn-sm" data-i18n="modal_ics_btn">Download .ics Reminder</button>
           <button id="modal-copy-id" type="button" class="btn btn-secondary btn-sm" data-i18n="copy_id">Copy ID</button>
         </div>
       </div>
       <div id="modal-body" class="modal-body"></div>
+      <div class="drawer-note-box">
+        <label for="drawer-note">✎ <span data-i18n="drawer_note_lbl">Migration Note</span></label>
+        <textarea id="drawer-note" class="drawer-note-input" data-i18n-placeholder="drawer_note_ph" placeholder="Add owner, repo, or sprint migration notes… included in Markdown checklist export."></textarea>
+      </div>
       <div id="modal-audit" class="modal-audit"></div>
     </div>
   </div>
 
-  <script src="data/bootstrap.js?v=2"></script>
-  <script src="i18n.js?v=2"></script>
-  <script src="charts.js?v=2"></script>
-  <script src="suite-pulse.js?v=1"></script>
-  <script src="checker.js?v=3"></script>
-  <script src="app.js?v=4"></script>
+  <!-- Migration Watchlist Export Modal -->
+  <div id="modal-watchlist-export" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="wl-export-title">
+    <div class="modal-dialog card brief-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-accent" data-i18n="wl_export_kicker">MIGRATION CHECKLIST</span>
+          <h2 id="wl-export-title" data-i18n="wl_export_title">Export watched models (Markdown)</h2>
+        </div>
+        <button id="wl-export-close" type="button" class="btn btn-ghost btn-sm" aria-label="Close export">✕</button>
+      </div>
+      <textarea id="wl-export-textarea" class="wl-textarea" rows="12" aria-label="Migration checklist markdown"></textarea>
+      <p id="wl-export-feedback" class="wl-feedback" hidden></p>
+      <div class="wl-modal-foot">
+        <button id="wl-export-close-2" type="button" class="btn btn-ghost btn-sm" data-i18n="btn_close">Close</button>
+        <div class="wl-modal-foot-right">
+          <button id="wl-export-download" type="button" class="btn btn-secondary btn-sm" data-i18n="btn_download_md">Download .md</button>
+          <button id="wl-export-copy" type="button" class="btn btn-primary btn-sm" data-i18n="btn_copy_md">Copy Markdown</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button id="btn-back-to-top" type="button" class="back-to-top" hidden aria-label="Back to top" title="Back to top">↑</button>
+
+  <script src="data/bootstrap.js?v=3"></script>
+  <script src="i18n.js?v=3"></script>
+  <script src="charts.js?v=3"></script>
+  <script src="suite-pulse.js?v=2"></script>
+  <script src="checker.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

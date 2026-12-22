@@ -38,7 +38,7 @@ jobs:
           python3 -m unittest discover -s tests -v
 
       - name: Validate JavaScript syntax
-        run: node --check docs/i18n.js && node --check docs/charts.js && node --check docs/checker.js && node --check docs/app.js && node --check docs/data/bootstrap.js
+        run: node --check docs/i18n.js && node --check docs/charts.js && node --check docs/checker.js && node --check docs/suite-pulse.js && node --check docs/app.js && node --check docs/data/bootstrap.js
 
       - name: Sync live deprecation data
         if: github.event_name != 'push' && github.event_name != 'pull_request'

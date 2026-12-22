@@ -25,6 +25,11 @@
     } catch (_) {}
   }
 
+  const WATCHLIST_KEY = "adr-watchlist-v1";
+  const NOTES_KEY = "adr-notes-v1";
+  function loadJsonSet(k) { try { const a = JSON.parse(safeStorageGet(k) || "[]"); return new Set(Array.isArray(a) ? a : []); } catch (_) { return new Set(); } }
+  function loadJsonMap(k) { try { const o = JSON.parse(safeStorageGet(k) || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch (_) { return {}; } }
+
   const state = {
     latest: null,
     changelog: [],
@@ -40,6 +45,11 @@
     lastScanResult: null,
     modalModel: null,
     crossPricing: null,
+    onlyWatchlist: false,
+    filtersOpen: false,
+    watchlist: loadJsonSet(WATCHLIST_KEY),
+    notes: loadJsonMap(NOTES_KEY),
+    lastSortedRows: [],
   };
 
   let lastFocusedBeforeModal = null;
@@ -149,7 +159,7 @@
     const theme = document.documentElement.getAttribute("data-theme") || "dark";
     const themeBtn = document.getElementById("theme-toggle");
     const themeLabel = theme === "dark" ? t("light_mode") : t("dark_mode");
-    themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+    themeBtn.textContent = theme === "dark" ? "☀" : "☾";
     themeBtn.setAttribute("aria-label", themeLabel);
     themeBtn.setAttribute("title", themeLabel);
     document.getElementById("lang-en").classList.toggle("active", state.lang === "en");
@@ -166,7 +176,7 @@
       safeStorageSet("ai-radar-suite-theme", next);
       safeStorageSet("adr-theme", next);
       const label = next === "dark" ? t("light_mode") : t("dark_mode");
-      btn.textContent = next === "dark" ? "☀️" : "🌙";
+      btn.textContent = next === "dark" ? "☀" : "☾";
       btn.setAttribute("aria-label", label);
       btn.setAttribute("title", label);
     });
@@ -188,6 +198,8 @@
           renderMultiCloud();
           renderChangelog();
           renderCharts();
+          updateWatchlistBtn();
+          updateFiltersToggleBtn();
           renderTable();
           if (state.lastScanResult) renderCheckerResults(state.lastScanResult);
         }
@@ -258,9 +270,67 @@
     }
   }
 
+  function updateWatchlistBtn() {
+    const btn = document.getElementById("btn-watchlist-filter");
+    if (!btn) return;
+    btn.classList.toggle("btn-watch-active", state.onlyWatchlist);
+    btn.textContent = `★ ${t("btn_watchlist")} (${state.watchlist.size})`;
+  }
+  function updateFiltersToggleBtn() {
+    const btn = document.getElementById("btn-toggle-filters");
+    const panel = document.getElementById("filters-secondary");
+    if (!btn || !panel) return;
+    const cnt = (state.platform ? 1 : 0) + (state.provider ? 1 : 0) + (state.multiCloudOnly ? 1 : 0);
+    panel.classList.toggle("open", state.filtersOpen);
+    btn.setAttribute("aria-expanded", String(state.filtersOpen));
+    btn.textContent = `${t("btn_filters")}${cnt > 0 ? ` (${cnt})` : ""} ${state.filtersOpen ? "▴" : "▾"}`;
+  }
+  function syncDrawerStarBtn() {
+    const btn = document.getElementById("drawer-star-btn");
+    if (!btn || !state.modalModel) return;
+    const on = state.watchlist.has(state.modalModel.uid);
+    btn.classList.toggle("btn-watch-active", on);
+    btn.textContent = on ? t("watch_saved") : t("watch_add");
+  }
+  function toggleWatchlist(uid) {
+    if (!uid) return;
+    if (state.watchlist.has(uid)) state.watchlist.delete(uid);
+    else state.watchlist.add(uid);
+    if (state.watchlist.size === 0) state.onlyWatchlist = false;
+    safeStorageSet(WATCHLIST_KEY, JSON.stringify(Array.from(state.watchlist)));
+    updateWatchlistBtn();
+    syncDrawerStarBtn();
+    renderTable();
+  }
+  async function copyTextResilient(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { await Promise.race([navigator.clipboard.writeText(text), new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 1200))]); return true; } catch (_) {}
+    }
+    try { const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:-9999px;opacity:0;"; document.body.appendChild(ta); ta.focus(); ta.select(); const ok = document.execCommand("copy"); ta.remove(); return Boolean(ok); } catch (_) { return false; }
+  }
+  function buildMigrationPlanMarkdown() {
+    const list = (state.latest?.models || []).filter((m) => state.watchlist.has(m.uid) || Boolean((state.notes[m.uid] || "").trim()));
+    const dateStr = state.latest?.summary?.date || new Date().toISOString().slice(0, 10);
+    if (!list.length) return `# AI Deprecation Radar — Migration Plan (${dateStr})\n\nNo watched models or notes yet.\n`;
+    const lines = [`# AI Deprecation Radar — Migration Plan (${dateStr})`, "", `- Tracked models: **${list.length}**`, ""];
+    for (const m of list) {
+      const note = (state.notes[m.uid] || "").trim();
+      lines.push(`- [ ] **${m.id}** (${m.platform} · ${m.urgency}) — Shutdown: ${m.shutdown_date} (${formatCountdown(m.days_remaining)})`);
+      lines.push(`  - Replacement: \`${m.replacement_model || "Check docs"}\``);
+      if (note) lines.push(`  - Migration Note: ${note}`);
+    }
+    return lines.join("\n") + "\n";
+  }
+  function stepDrawer(delta) {
+    if (!state.modalModel || !state.lastSortedRows.length) return;
+    const idx = state.lastSortedRows.findIndex((m) => m.uid === state.modalModel.uid);
+    const nextIdx = idx + delta;
+    if (idx >= 0 && nextIdx >= 0 && nextIdx < state.lastSortedRows.length) openModal(state.lastSortedRows[nextIdx]);
+  }
   function getFilteredModels() {
     const q = state.search.trim().toLowerCase();
     return state.latest.models.filter((m) => {
+      if (state.onlyWatchlist && !state.watchlist.has(m.uid)) return false;
       if (q) {
         const hay = `${m.id} ${m.name} ${m.canonical_family} ${m.provider} ${m.platform} ${m.replacement_model}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -371,10 +441,13 @@
       return a.id.localeCompare(b.id);
     });
 
+    state.lastSortedRows = rows;
     document.getElementById("results-count").textContent = t("models_count", { n: fmtNum(rows.length, 0) });
+    updateWatchlistBtn();
+    updateFiltersToggleBtn();
 
     const hasFilters = Boolean(
-      state.search.trim() || state.platform || state.provider || state.urgency !== "all" || state.multiCloudOnly
+      state.onlyWatchlist || state.search.trim() || state.platform || state.provider || state.urgency !== "all" || state.multiCloudOnly
     );
     const clearBtn = document.getElementById("clear-filters-btn");
     if (clearBtn) clearBtn.hidden = !hasFilters;
@@ -397,7 +470,7 @@
         const mcTag = m.multi_cloud ? `<span class="badge badge-accent mc-tag" title="Multi-cloud">☁</span>` : "";
         return `
           <tr data-uid="${escapeHtml(m.uid)}" tabindex="0">
-            <td class="model-name-cell" title="${escapeHtml(m.id)}">${escapeHtml(m.id)}${mcTag}</td>
+            <td class="model-name-cell" title="${escapeHtml(m.id)}"><button type="button" class="row-star-btn${state.watchlist.has(m.uid) ? " is-starred" : ""}" data-star-uid="${escapeHtml(m.uid)}" aria-label="Toggle watchlist">${state.watchlist.has(m.uid) ? "★" : "☆"}</button>${escapeHtml(m.id)}${mcTag}${(state.notes[m.uid] || "").trim() ? '<span class="row-note-dot" title="Has migration note">✎</span>' : ""}</td>
             <td>${escapeHtml(m.provider)}</td>
             <td><span class="badge badge-muted">${escapeHtml(m.platform)}</span></td>
             <td>${urgencyBadge(m.urgency)}</td>
@@ -608,6 +681,15 @@
       })()}
     `;
 
+    const pos = state.lastSortedRows.findIndex((x) => x.uid === model.uid);
+    const posEl = document.getElementById("drawer-pos");
+    if (posEl) posEl.textContent = pos >= 0 ? `${pos + 1} / ${state.lastSortedRows.length}` : "—";
+    const pBtn = document.getElementById("drawer-prev"), nBtn = document.getElementById("drawer-next");
+    if (pBtn) pBtn.disabled = pos <= 0;
+    if (nBtn) nBtn.disabled = pos < 0 || pos >= state.lastSortedRows.length - 1;
+    syncDrawerStarBtn();
+    const nEl = document.getElementById("drawer-note");
+    if (nEl) nEl.value = state.notes[model.uid] || "";
     document.getElementById("model-modal").hidden = false;
     document.getElementById("modal-close")?.focus();
   }
@@ -678,6 +760,7 @@
       renderCheckerResults(CHECKER.scanStack(stackParam, state.latest.models));
       return true;
     }
+    if (state.platform || state.provider || state.multiCloudOnly) state.filtersOpen = true;
     return Boolean(params.get("urgency") || params.get("q"));
   }
 
@@ -731,11 +814,14 @@
       state.provider = "";
       state.urgency = "all";
       state.multiCloudOnly = false;
+      state.onlyWatchlist = false;
       document.getElementById("search-input").value = "";
       document.getElementById("platform-filter").value = "";
       document.getElementById("provider-filter").value = "";
       document.getElementById("mc-only-toggle").checked = false;
       document.querySelectorAll(".urg-btn").forEach((b) => b.classList.toggle("active", b.dataset.urgency === "all"));
+      updateWatchlistBtn();
+      updateFiltersToggleBtn();
       renderKPIs();
       renderTable();
     };
@@ -766,6 +852,8 @@
     };
 
     document.getElementById("models-tbody").addEventListener("click", (e) => {
+      const starBtn = e.target.closest(".row-star-btn");
+      if (starBtn) { e.stopPropagation(); toggleWatchlist(starBtn.dataset.starUid); return; }
       if (e.target.closest(".empty-clear-btn")) {
         resetFilters();
         return;
@@ -884,12 +972,56 @@
     });
     document.getElementById("modal-copy-id").addEventListener("click", async () => {
       const idText = document.getElementById("modal-id").textContent;
-      try {
-        await navigator.clipboard.writeText(idText);
+      if (await copyTextResilient(idText)) {
         const btn = document.getElementById("modal-copy-id");
         btn.textContent = t("copied");
         setTimeout(() => { btn.textContent = t("copy_id"); }, 1400);
-      } catch (_) {}
+      }
+    });
+
+    // v3 collapsible filters, watchlist, drawer stepping, notes, scroll & keys
+    document.getElementById("btn-toggle-filters").addEventListener("click", () => { state.filtersOpen = !state.filtersOpen; updateFiltersToggleBtn(); });
+    document.getElementById("btn-watchlist-filter").addEventListener("click", () => { state.onlyWatchlist = !state.onlyWatchlist; updateWatchlistBtn(); renderTable(); });
+    document.getElementById("drawer-star-btn").addEventListener("click", () => { if (state.modalModel) toggleWatchlist(state.modalModel.uid); });
+    document.getElementById("drawer-prev").addEventListener("click", () => stepDrawer(-1));
+    document.getElementById("drawer-next").addEventListener("click", () => stepDrawer(1));
+    document.getElementById("drawer-note").addEventListener("input", (e) => {
+      if (!state.modalModel) return;
+      const v = String(e.target.value || "").trim();
+      if (v) state.notes[state.modalModel.uid] = v;
+      else delete state.notes[state.modalModel.uid];
+      safeStorageSet(NOTES_KEY, JSON.stringify(state.notes));
+      renderTable();
+    });
+    const wlModal = document.getElementById("modal-watchlist-export");
+    const wlArea = document.getElementById("wl-export-textarea");
+    const wlFb = document.getElementById("wl-export-feedback");
+    const closeWl = () => { wlModal.hidden = true; };
+    document.getElementById("btn-export-watchlist").addEventListener("click", () => { wlArea.value = buildMigrationPlanMarkdown(); wlFb.hidden = true; wlModal.hidden = false; });
+    document.getElementById("wl-export-close").addEventListener("click", closeWl);
+    document.getElementById("wl-export-close-2").addEventListener("click", closeWl);
+    wlModal.addEventListener("click", (e) => { if (e.target === wlModal) closeWl(); });
+    document.getElementById("wl-export-copy").addEventListener("click", async () => { wlFb.textContent = (await copyTextResilient(wlArea.value)) ? t("copied") : "Ctrl/Cmd+C"; wlFb.hidden = false; });
+    document.getElementById("wl-export-download").addEventListener("click", () => {
+      const blob = new Blob([wlArea.value], { type: "text/markdown;charset=utf-8" });
+      const u = URL.createObjectURL(blob); const el = document.createElement("a");
+      el.href = u; el.download = `ai-deprecation-plan-${state.latest?.summary?.date || "radar"}.md`;
+      document.body.appendChild(el); el.click(); el.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000);
+    });
+    window.addEventListener("scroll", () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - document.documentElement.clientHeight);
+      document.getElementById("read-progress-fill").style.width = `${Math.min(100, Math.max(0, (window.scrollY / max) * 100)).toFixed(1)}%`;
+      document.getElementById("btn-back-to-top").hidden = window.scrollY < 480;
+    }, { passive: true });
+    document.getElementById("btn-back-to-top").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    document.addEventListener("keydown", (e) => {
+      const tag = document.activeElement ? document.activeElement.tagName : "";
+      const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+      if (e.key === "Escape") { closeWl(); return; }
+      if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (!modal.hidden && (e.key === "ArrowLeft" || e.key === "ArrowRight")) { e.preventDefault(); stepDrawer(e.key === "ArrowRight" ? 1 : -1); }
+      else if (e.key === "/") { e.preventDefault(); document.getElementById("search-input").focus(); }
+      else if (e.key === "?") { e.preventDefault(); document.getElementById("guide-open-btn")?.click(); }
     });
   }
 

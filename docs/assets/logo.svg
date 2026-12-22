@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="AI Deprecation Radar">
+  <defs>
+    <linearGradient id="dp-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFA65E"/>
+      <stop offset="52%" stop-color="#F06D2F"/>
+      <stop offset="100%" stop-color="#C53F14"/>
+    </linearGradient>
+    <radialGradient id="dp-sheen" cx="26%" cy="16%" r="68%">
+      <stop offset="0%" stop-color="#FFFBF2" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFBF2" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#dp-bg)"/>
+  <rect width="64" height="64" rx="16" fill="url(#dp-sheen)"/>
+  <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="14.75" stroke="#FFFBF2" stroke-opacity="0.3" stroke-width="1.5"/>
+  <!-- Countdown radar ring -->
+  <path d="M32 10 A22 22 0 1 1 12.2 41.5" stroke="#FFFBF2" stroke-opacity="0.45" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Bold editorial hourglass -->
+  <path d="M21 17 H43 M21 47 H43" stroke="#FFFBF2" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M24 18.5 C24 26 29.5 29.5 32 32 C34.5 29.5 40 26 40 18.5" stroke="#FFFBF2" stroke-width="3.6" stroke-linejoin="round" fill="none"/>
+  <path d="M24 45.5 C24 38 29.5 34.5 32 32 C34.5 34.5 40 38 40 45.5" stroke="#FFFBF2" stroke-width="3.6" stroke-linejoin="round" fill="none"/>
+  <!-- Sand fill -->
+  <path d="M26.5 44.5 L32 38.5 L37.5 44.5 Z" fill="#FFFBF2"/>
+  <path d="M27.8 22.5 L36.2 22.5 L32 27.5 Z" fill="#FFFBF2" fill-opacity="0.85"/>
+  <!-- High-visibility lime countdown ping -->
+  <circle cx="48" cy="16.5" r="5.6" fill="#DDFF55" stroke="#001C2B" stroke-width="2"/>
+</svg>
