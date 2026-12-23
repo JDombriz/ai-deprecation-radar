@@ -1,7 +1,7 @@
 [
   {
     "date": "2026-12-23",
-    "updated_at": "2026-12-23T06:57:13Z",
+    "updated_at": "2026-12-23T14:12:49Z",
     "is_baseline": false,
     "added": [
       {
@@ -19,6 +19,22 @@
         "provider": "OpenAI",
         "platform": "Azure OpenAI",
         "shutdown_date": "2027-11-04"
+      },
+      {
+        "uid": "hosted::coreweave/deepseek-ai/DeepSeek-V3.1",
+        "id": "coreweave/deepseek-ai/DeepSeek-V3.1",
+        "name": "coreweave/deepseek-ai/DeepSeek-V3.1",
+        "provider": "DeepSeek",
+        "platform": "Hosted / 3rd-Party",
+        "shutdown_date": "2027-01-11"
+      },
+      {
+        "uid": "hosted::coreweave/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B",
+        "id": "coreweave/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B",
+        "name": "coreweave/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B",
+        "provider": "Coreweave",
+        "platform": "Hosted / 3rd-Party",
+        "shutdown_date": "2026-12-21"
       },
       {
         "uid": "openrouter::fireworks/ember-1",
@@ -223,7 +239,7 @@
     ],
     "newly_retired": [],
     "stats": {
-      "added_count": 6,
+      "added_count": 8,
       "removed_count": 0,
       "date_changes_count": 15,
       "newly_retired_count": 0

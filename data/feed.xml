@@ -4,7 +4,7 @@
     <title>AI Deprecation Radar</title>
     <link>https://jdombriz.github.io/ai-deprecation-radar/</link>
     <description>Upcoming AI model deprecations and retirements across providers and clouds.</description>
-    <lastBuildDate>2026-12-23T06:57:13Z</lastBuildDate>
+    <lastBuildDate>2026-12-23T14:12:49Z</lastBuildDate>
     <item>
       <title>[CRITICAL] Abliteration (Hosted / 3rd-Party): abliteration/abliterated-model-large — 2026-12-24</title>
       <link>https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json</link>
