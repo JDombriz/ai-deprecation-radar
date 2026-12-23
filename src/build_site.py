@@ -17,6 +17,8 @@ CSV_COLUMNS = [
     "canonical_family",
     "provider",
     "platform",
+    "surface",
+    "is_api",
     "mode",
     "context_length",
     "deprecation_date",
@@ -43,6 +45,8 @@ def _write_csv(path: Path, models: list[dict[str, Any]]) -> None:
         writer.writeheader()
         for model in models:
             row = {col: model.get(col, "") for col in CSV_COLUMNS}
+            row["surface"] = model.get("surface", "api")
+            row["is_api"] = model.get("is_api", True)
             if isinstance(row.get("sources"), list):
                 row["sources"] = "|".join(row["sources"])
             writer.writerow(row)
@@ -54,7 +58,7 @@ def build_rss_feed(latest: dict[str, Any], changelog: list[dict[str, Any]]) -> s
     updated_at = summary.get("updated_at") or ""
     urgent_models = [
         m for m in (latest.get("models") or [])
-        if m.get("urgency") in ("critical", "soon")
+        if m.get("is_api", True) and m.get("urgency") in ("critical", "soon")
     ][:30]
 
     items_xml: list[str] = []

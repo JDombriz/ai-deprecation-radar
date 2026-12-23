@@ -17,7 +17,7 @@ Invariantes de diseño:
 ## 3. Esquema Normalizado (`latest.json` y `deprecations.csv`)
 Cada modelo rastreado en `models[]` contiene:
 - `uid` (`platform_slug::id`), `id`, `name`, `canonical_family`
-- `provider`, `provider_slug`, `platform`, `platform_slug`
+- `provider`, `provider_slug`, `platform`, `platform_slug`, `surface` (`"api"` | `"product"`), `is_api`
 - `deprecation_date`, `shutdown_date`, `days_remaining`
 - `urgency`:
   - `retired`: `days_remaining < 0`
@@ -27,10 +27,11 @@ Cada modelo rastreado en `models[]` contiene:
 - `status`: `"retired"` si `days_remaining < 0`, si no `"deprecated"`
 - `replacement_model`, `migration_note_en`, `migration_note_es`
 - `official_docs_url`, `pricing_radar_url`, `sources[]`
-- `multi_cloud`: booleano (si `canonical_family` aparece en `>= 2` plataformas)
+- `multi_cloud`: booleano (si `canonical_family` aparece en `>= 2` plataformas API)
 
 Además, `latest.json` incluye:
-- `summary`: `updated_at`, `date`, `total_tracked`, `upcoming_count`, `retired_count`, `urgency_counts`, `provider_count`, `platform_count`, `platform_counts`, `multi_cloud_families_count`, `next_shutdown`, `sources_status`.
+- `summary`: `updated_at`, `date`, `total_tracked`, `upcoming_count`, `retired_count`, `urgency_counts`, `provider_count`, `platform_count`, `platform_counts`, `product_notices_count`, `product_platform_counts`, `multi_cloud_families_count`, `next_shutdown`, `next_direct_api_shutdown`, `sources_status`.
+- `product_notices[]`: avisos de aplicaciones/productos no-API (`chatgpt/*` → `ChatGPT App`, `github_copilot/*` → `GitHub Copilot`) separados del ranking API, excluidos de `summary`, KPIs, `multi_cloud_groups`, `next_shutdown` y `feed.xml`.
 - `multi_cloud_groups[]`: familias con fechas en varias nubes (`canonical_family`, `provider`, `min_days_remaining`, `max_days_remaining`, `spread_days`, `platforms[]`).
 
 ## 4. Artefactos Abiertos (`data/` y `docs/data/`)

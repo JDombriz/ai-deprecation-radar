@@ -10,7 +10,9 @@
     "cohere": "https://docs.cohere.com/docs/deprecations",
     "deepseek": "https://api-docs.deepseek.com/",
     "qwen": "https://help.aliyun.com/zh/model-studio/models",
-    "openrouter": "https://openrouter.ai/models"
+    "openrouter": "https://openrouter.ai/models",
+    "chatgpt": "https://help.openai.com/en/articles/9624314-model-release-notes",
+    "github_copilot": "https://docs.github.com/en/copilot"
   },
   "replacements": [
     {

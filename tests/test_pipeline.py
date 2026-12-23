@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
-from src.build_site import build_site_artifacts
+from src.build_site import build_rss_feed, build_site_artifacts
 from src.diff_engine import compute_diff, update_changelog, update_history
 from src.fetch import fetch_litellm_catalog, fetch_models_dev, fetch_openrouter_models
 from src.normalize import classify_urgency, extract_canonical_family, normalize_deprecations
@@ -114,6 +114,83 @@ class TestNormalizeDeprecations(unittest.TestCase):
         self.assertEqual(classify_urgency(90), "soon")
         self.assertEqual(classify_urgency(91), "planned")
 
+    def test_non_api_product_notices_separated_and_excluded_from_api_ranking(self) -> None:
+        fixed_now = datetime(2026, 12, 22, 6, 30, tzinfo=timezone.utc)
+        litellm = {
+            "chatgpt/gpt-5.6-sol": {"litellm_provider": "chatgpt", "deprecation_date": "2026-12-23"},
+            "chatgpt/gpt-5.6-terra": {"litellm_provider": "openai", "deprecation_date": "2026-12-23"},
+            "github_copilot/claude-opus-4.8": {"litellm_provider": "github_copilot", "deprecation_date": "2026-12-14"},
+            "mistral/codestral-2508": {"litellm_provider": "mistral", "deprecation_date": "2026-12-31"},
+        }
+        curated = {"official_docs": {}, "replacements": [], "curated_entries": []}
+        res = normalize_deprecations(litellm_catalog=litellm, openrouter_models=[], models_dev={}, curated=curated, now=fixed_now)
+
+        self.assertEqual(res["summary"]["total_tracked"], 1)
+        self.assertEqual(res["summary"]["product_notices_count"], 3)
+        self.assertEqual(res["summary"]["product_platform_counts"], {"ChatGPT App": 2, "GitHub Copilot": 1})
+        self.assertEqual(res["summary"]["next_shutdown"]["id"], "mistral/codestral-2508")
+        self.assertEqual(res["summary"]["next_direct_api_shutdown"]["id"], "mistral/codestral-2508")
+        self.assertEqual([m["id"] for m in res["models"]], ["mistral/codestral-2508"])
+
+        notices = {m["id"]: m for m in res["product_notices"]}
+        self.assertEqual(notices["chatgpt/gpt-5.6-sol"]["platform"], "ChatGPT App")
+        self.assertEqual(notices["chatgpt/gpt-5.6-terra"]["platform"], "ChatGPT App")
+        self.assertEqual(notices["github_copilot/claude-opus-4.8"]["platform"], "GitHub Copilot")
+        for m in notices.values():
+            self.assertFalse(m["is_api"])
+            self.assertEqual(m["surface"], "product")
+            self.assertIn("product release notes", m["migration_note_en"].lower())
+
+        rss = build_rss_feed(res, [])
+        self.assertNotIn("chatgpt/gpt-5.6-sol", rss)
+        self.assertNotIn("chatgpt/gpt-5.6-terra", rss)
+        self.assertNotIn("github_copilot/claude-opus-4.8", rss)
+        self.assertIn("mistral/codestral-2508", rss)
+
+    def test_third_party_hosts_not_labeled_direct_api(self) -> None:
+        fixed_now = datetime(2026, 12, 22, 6, 30, tzinfo=timezone.utc)
+        litellm = {
+            "dashscope/qwen-flash": {"litellm_provider": "dashscope", "deprecation_date": "2027-03-01"},
+            "fal_ai/decart/lucy-restyle": {"litellm_provider": "fal_ai", "deprecation_date": "2026-12-27"},
+            "fireworks_ai/deepseek-v4-pro": {"litellm_provider": "fireworks_ai", "deprecation_date": "2027-01-10"},
+            "databricks/databricks-claude-sonnet-4-5": {"litellm_provider": "databricks", "deprecation_date": "2027-03-15"},
+            "baseten/zai-org/GLM-5": {"litellm_provider": "baseten", "deprecation_date": "2027-01-15"},
+            "wandb/deepseek-ai/DeepSeek-V3.1": {"litellm_provider": "wandb", "deprecation_date": "2027-01-20"},
+            "crusoe/zai-org/GLM-5.3": {"litellm_provider": "crusoe", "deprecation_date": "2026-12-24"},
+            "abliteration/abliterated-model-large": {"litellm_provider": "abliteration", "deprecation_date": "2026-12-24"},
+            "low/gpt-image-1": {"litellm_provider": "openai", "deprecation_date": "2027-02-01"},
+            "babbage-002": {"litellm_provider": "text-completion-openai", "deprecation_date": "2027-02-02"},
+            "codestral/codestral-latest": {"litellm_provider": "codestral", "deprecation_date": "2026-12-31"},
+            "bedrock_mantle/deepseek.v3.1": {"litellm_provider": "bedrock_mantle", "deprecation_date": "2027-03-30"},
+            "anthropic_google_cloud/claude-opus-4-5": {"litellm_provider": "anthropic_google_cloud", "deprecation_date": "2027-01-22"},
+        }
+        curated = {"official_docs": {}, "replacements": [], "curated_entries": []}
+        res = normalize_deprecations(litellm_catalog=litellm, openrouter_models=[], models_dev={}, curated=curated, now=fixed_now)
+        by_id = {m["id"]: m for m in res["models"]}
+
+        for third_party_id in (
+            "dashscope/qwen-flash",
+            "fal_ai/decart/lucy-restyle",
+            "fireworks_ai/deepseek-v4-pro",
+            "databricks/databricks-claude-sonnet-4-5",
+            "baseten/zai-org/GLM-5",
+            "wandb/deepseek-ai/DeepSeek-V3.1",
+            "crusoe/zai-org/GLM-5.3",
+            "abliteration/abliterated-model-large",
+        ):
+            self.assertNotEqual(by_id[third_party_id]["platform"], "Direct API", third_party_id)
+            self.assertEqual(by_id[third_party_id]["surface"], "api")
+            self.assertTrue(by_id[third_party_id]["is_api"])
+
+        self.assertEqual(by_id["abliteration/abliterated-model-large"]["platform"], "Hosted / 3rd-Party")
+        self.assertEqual(by_id["bedrock_mantle/deepseek.v3.1"]["platform"], "AWS Bedrock")
+        self.assertEqual(by_id["anthropic_google_cloud/claude-opus-4-5"]["platform"], "Vertex AI")
+
+        for direct_id in ("low/gpt-image-1", "babbage-002", "codestral/codestral-latest"):
+            self.assertEqual(by_id[direct_id]["platform"], "Direct API", direct_id)
+
+        self.assertEqual(res["summary"]["next_direct_api_shutdown"]["id"], "codestral/codestral-latest")
+
 
 class TestDiffEngine(unittest.TestCase):
     def test_diff_date_changes_same_day_merge_and_truncation(self) -> None:
@@ -192,6 +269,62 @@ class TestDiffEngine(unittest.TestCase):
         hist = update_history([], day1["summary"], max_days=1)
         hist = update_history(hist, day2["summary"], max_days=1)
         self.assertEqual([h["date"] for h in hist], ["2026-12-15"])
+
+    def test_diff_ignores_platform_reclassification_and_product_split(self) -> None:
+        prev = {
+            "summary": {"date": "2026-12-22", "updated_at": "2026-12-22T14:29:11Z"},
+            "models": [
+                {
+                    "uid": "direct::dashscope/qwen-flash",
+                    "id": "dashscope/qwen-flash",
+                    "name": "dashscope/qwen-flash",
+                    "provider": "Qwen",
+                    "platform": "Direct API",
+                    "shutdown_date": "2027-03-01",
+                    "urgency": "soon",
+                },
+                {
+                    "uid": "direct::chatgpt/gpt-5.6-sol",
+                    "id": "chatgpt/gpt-5.6-sol",
+                    "name": "chatgpt/gpt-5.6-sol",
+                    "provider": "OpenAI",
+                    "platform": "Direct API",
+                    "shutdown_date": "2026-12-23",
+                    "urgency": "critical",
+                },
+            ],
+        }
+        curr = {
+            "summary": {"date": "2026-12-23", "updated_at": "2026-12-23T06:30:00Z"},
+            "models": [
+                {
+                    "uid": "dashscope::dashscope/qwen-flash",
+                    "id": "dashscope/qwen-flash",
+                    "name": "dashscope/qwen-flash",
+                    "provider": "Qwen",
+                    "platform": "Alibaba DashScope",
+                    "shutdown_date": "2027-03-01",
+                    "urgency": "soon",
+                },
+            ],
+            "product_notices": [
+                {
+                    "uid": "chatgpt::chatgpt/gpt-5.6-sol",
+                    "id": "chatgpt/gpt-5.6-sol",
+                    "name": "chatgpt/gpt-5.6-sol",
+                    "provider": "OpenAI",
+                    "platform": "ChatGPT App",
+                    "shutdown_date": "2026-12-23",
+                    "urgency": "critical",
+                    "is_api": False,
+                }
+            ],
+        }
+        diff = compute_diff(prev, curr)
+        self.assertEqual(diff["added"], [])
+        self.assertEqual(diff["removed"], [])
+        self.assertEqual(diff["date_changes"], [])
+        self.assertEqual(diff["newly_retired"], [])
 
 
 class TestBuildSiteAndFetch(unittest.TestCase):

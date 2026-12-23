@@ -164,6 +164,7 @@
     themeBtn.setAttribute("title", themeLabel);
     document.getElementById("lang-en").classList.toggle("active", state.lang === "en");
     document.getElementById("lang-es").classList.toggle("active", state.lang === "es");
+    document.getElementById("platform-product-optgroup")?.setAttribute("label", t("non_api_optgroup"));
   }
 
   function initTheme() {
@@ -248,10 +249,20 @@
     });
   }
 
+  function getAllRecords() {
+    return [...(state.latest?.models || []), ...(state.latest?.product_notices || [])];
+  }
+
+  function getProductPlatformSet() {
+    return new Set((state.latest?.product_notices || []).map((m) => m.platform));
+  }
+
   function populateDropdowns() {
-    const models = state.latest.models;
+    const models = state.latest.models || [];
+    const productNotices = state.latest.product_notices || [];
     const platforms = Array.from(new Set(models.map((m) => m.platform))).sort();
-    const providers = Array.from(new Set(models.map((m) => m.provider))).sort();
+    const productPlatforms = Array.from(new Set(productNotices.map((m) => m.platform))).sort();
+    const providers = Array.from(new Set(getAllRecords().map((m) => m.provider))).sort();
 
     const platSel = document.getElementById("platform-filter");
     for (const p of platforms) {
@@ -259,6 +270,18 @@
       opt.value = p;
       opt.textContent = p;
       platSel.appendChild(opt);
+    }
+    if (productPlatforms.length) {
+      const grp = document.createElement("optgroup");
+      grp.id = "platform-product-optgroup";
+      grp.label = t("non_api_optgroup");
+      for (const p of productPlatforms) {
+        const opt = document.createElement("option");
+        opt.value = p;
+        opt.textContent = p;
+        grp.appendChild(opt);
+      }
+      platSel.appendChild(grp);
     }
 
     const provSel = document.getElementById("provider-filter");
@@ -309,7 +332,7 @@
     try { const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:-9999px;opacity:0;"; document.body.appendChild(ta); ta.focus(); ta.select(); const ok = document.execCommand("copy"); ta.remove(); return Boolean(ok); } catch (_) { return false; }
   }
   function buildMigrationPlanMarkdown() {
-    const list = (state.latest?.models || []).filter((m) => state.watchlist.has(m.uid) || Boolean((state.notes[m.uid] || "").trim()));
+    const list = getAllRecords().filter((m) => state.watchlist.has(m.uid) || Boolean((state.notes[m.uid] || "").trim()));
     const dateStr = state.latest?.summary?.date || new Date().toISOString().slice(0, 10);
     if (!list.length) return `# AI Deprecation Radar — Migration Plan (${dateStr})\n\nNo watched models or notes yet.\n`;
     const lines = [`# AI Deprecation Radar — Migration Plan (${dateStr})`, "", `- Tracked models: **${list.length}**`, ""];
@@ -329,7 +352,9 @@
   }
   function getFilteredModels() {
     const q = state.search.trim().toLowerCase();
-    return state.latest.models.filter((m) => {
+    const isProductFilter = Boolean(state.platform && getProductPlatformSet().has(state.platform));
+    const pool = isProductFilter ? (state.latest.product_notices || []) : (state.latest.models || []);
+    return pool.filter((m) => {
       if (state.onlyWatchlist && !state.watchlist.has(m.uid)) return false;
       if (q) {
         const hay = `${m.id} ${m.name} ${m.canonical_family} ${m.provider} ${m.platform} ${m.replacement_model}`.toLowerCase();
@@ -644,7 +669,7 @@
 
     const items = [
       [t("modal_provider"), model.provider],
-      [t("modal_platform"), model.platform],
+      [t("modal_platform"), model.is_api === false ? `${model.platform} (${t("non_api_tag")})` : model.platform],
       [t("modal_family"), model.canonical_family],
       [t("modal_urgency"), t("filter_" + model.urgency)],
       [t("modal_shutdown"), model.shutdown_date],
@@ -847,7 +872,7 @@
     });
 
     const openRowByUid = (uid) => {
-      const m = state.latest.models.find((x) => x.uid === uid);
+      const m = getAllRecords().find((x) => x.uid === uid);
       if (m) openModal(m);
     };
 
@@ -861,7 +886,7 @@
       const icsBtn = e.target.closest(".row-ics-btn");
       if (icsBtn) {
         e.stopPropagation();
-        const m = state.latest.models.find((x) => x.uid === icsBtn.dataset.uid);
+        const m = getAllRecords().find((x) => x.uid === icsBtn.dataset.uid);
         if (m) downloadIcs([m], `${m.id.replace(/[^a-zA-Z0-9._-]/g, "_")}.ics`);
         return;
       }
@@ -930,7 +955,7 @@
     });
 
     document.getElementById("export-90d-ics-btn").addEventListener("click", () => {
-      const next90 = state.latest.models.filter((m) => m.days_remaining >= 0 && m.days_remaining <= 90);
+      const next90 = state.latest.models.filter((m) => m.is_api !== false && m.days_remaining >= 0 && m.days_remaining <= 90);
       downloadIcs(next90, "ai-deprecations-next-90d.ics");
     });
 

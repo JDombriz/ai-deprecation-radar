@@ -32,12 +32,22 @@ PROVIDER_NAMES: dict[str, str] = {
     "minimax": "MiniMax",
     "z-ai": "Z.ai",
     "moonshotai": "Moonshot",
+    "moonshot": "Moonshot",
+    "soniox": "Soniox",
+    "sarvam": "Sarvam",
     "upstage": "Upstage",
 }
+
+NON_API_PLATFORMS: dict[str, tuple[str, str]] = {
+    "chatgpt": ("ChatGPT App", "chatgpt"),
+    "github_copilot": ("GitHub Copilot", "github_copilot"),
+}
+NON_API_PLATFORM_SLUGS: set[str] = {slug for _label, slug in NON_API_PLATFORMS.values()}
 
 PLATFORM_MAP: dict[str, tuple[str, str]] = {
     "bedrock": ("AWS Bedrock", "bedrock"),
     "bedrock_converse": ("AWS Bedrock", "bedrock"),
+    "bedrock_mantle": ("AWS Bedrock", "bedrock"),
     "azure": ("Azure OpenAI", "azure"),
     "azure_ai": ("Azure AI", "azure"),
     "vertex_ai": ("Vertex AI", "vertex"),
@@ -46,17 +56,36 @@ PLATFORM_MAP: dict[str, tuple[str, str]] = {
     "vertex_ai-anthropic_models": ("Vertex AI", "vertex"),
     "vertex_ai-llama_models": ("Vertex AI", "vertex"),
     "vertex_ai-mistral_models": ("Vertex AI", "vertex"),
+    "anthropic_google_cloud": ("Vertex AI", "vertex"),
     "openrouter": ("OpenRouter", "openrouter"),
     "together_ai": ("Together AI", "together"),
     "groq": ("Groq", "groq"),
+    "dashscope": ("Alibaba DashScope", "dashscope"),
+    "databricks": ("Databricks", "databricks"),
+    "fireworks_ai": ("Fireworks AI", "fireworks_ai"),
+    "fal_ai": ("fal.ai", "fal_ai"),
+    "baseten": ("Baseten", "baseten"),
+    "wandb": ("W&B Inference", "wandb"),
+    "crusoe": ("Crusoe Cloud", "crusoe"),
+    "cerebras": ("Cerebras", "cerebras"),
+    "friendliai": ("FriendliAI", "friendliai"),
+    "huawei_maas": ("Huawei MaaS", "huawei_maas"),
+    "scaleway": ("Scaleway", "scaleway"),
     "openai": ("Direct API", "direct"),
+    "text-completion-openai": ("Direct API", "direct"),
     "anthropic": ("Direct API", "direct"),
     "gemini": ("Direct API", "direct"),
     "mistral": ("Direct API", "direct"),
+    "codestral": ("Direct API", "direct"),
+    "text-completion-codestral": ("Direct API", "direct"),
     "deepseek": ("Direct API", "direct"),
     "cohere": ("Direct API", "direct"),
     "cohere_chat": ("Direct API", "direct"),
     "xai": ("Direct API", "direct"),
+    "moonshot": ("Direct API", "direct"),
+    "meta": ("Direct API", "direct"),
+    "soniox": ("Direct API", "direct"),
+    "sarvam": ("Direct API", "direct"),
 }
 
 _DATE_RE = re.compile(r"(\d{4}-\d{2}-\d{2})")
@@ -104,17 +133,23 @@ def _format_provider(slug: str) -> str:
 
 def _detect_platform(model_id: str, litellm_provider: str = "") -> tuple[str, str]:
     lp = litellm_provider.strip().lower()
+    prefix = model_id.split("/", 1)[0].strip().lower() if "/" in model_id else ""
+    if prefix in NON_API_PLATFORMS:
+        return NON_API_PLATFORMS[prefix]
+    if lp in NON_API_PLATFORMS:
+        return NON_API_PLATFORMS[lp]
     if lp in PLATFORM_MAP:
         return PLATFORM_MAP[lp]
-    prefix = model_id.split("/", 1)[0].strip().lower() if "/" in model_id else ""
     if prefix in PLATFORM_MAP:
         return PLATFORM_MAP[prefix]
-    if "bedrock" in lp or model_id.startswith("bedrock/"):
+    if "bedrock" in lp or model_id.startswith("bedrock"):
         return ("AWS Bedrock", "bedrock")
-    if "azure" in lp or model_id.startswith("azure/"):
+    if "azure" in lp or model_id.startswith("azure"):
         return ("Azure OpenAI", "azure")
-    if "vertex" in lp or model_id.startswith("vertex_ai/"):
+    if "vertex" in lp or "google_cloud" in lp or model_id.startswith("vertex_ai/"):
         return ("Vertex AI", "vertex")
+    if lp or "/" in model_id:
+        return ("Hosted / 3rd-Party", "hosted")
     return ("Direct API", "direct")
 
 
@@ -350,6 +385,15 @@ def normalize_deprecations(
                 existing["status"] = status
             return
 
+        is_api = platform_slug not in NON_API_PLATFORM_SLUGS
+        surface = "api" if is_api else "product"
+        if not is_api and not replacement_override and repl == "Check provider docs for current GA successor":
+            repl = "Check product release notes for active models"
+        if not is_api and not note_en_override and note_en == "Verify active successor model and API compatibility in provider documentation.":
+            note_en = "Consumer/app product notice — does not set an API shutdown date. Verify active models in product release notes."
+        if not is_api and not note_es_override and note_es == "Verifica el modelo sucesor activo y la compatibilidad en la documentación del proveedor.":
+            note_es = "Aviso de producto/app — no fija fecha de cierre para la API. Verifica los modelos activos en las notas de versión del producto."
+
         merged[uid] = {
             "uid": uid,
             "id": model_id,
@@ -359,6 +403,8 @@ def normalize_deprecations(
             "provider_slug": provider_slug,
             "platform": platform,
             "platform_slug": platform_slug,
+            "surface": surface,
+            "is_api": is_api,
             "mode": mode or "chat",
             "context_length": context_length,
             "deprecation_date": deprecation_date.isoformat() if deprecation_date else None,
@@ -444,21 +490,24 @@ def normalize_deprecations(
             docs_url_override=entry.get("official_docs_url"),
         )
 
-    models = list(merged.values())
+    all_records = list(merged.values())
+    models = [m for m in all_records if m["is_api"]]
+    product_notices = [m for m in all_records if not m["is_api"]]
+
     multi_cloud_groups = _build_multi_cloud_groups(models)
     multi_families = {g["canonical_family"] for g in multi_cloud_groups}
     for m in models:
         m["multi_cloud"] = m["canonical_family"] in multi_families
 
     # Sort: upcoming soonest first (days_remaining >= 0 ascending), then retired most recently first
-    models.sort(
-        key=lambda m: (
-            1 if m["days_remaining"] < 0 else 0,
-            m["days_remaining"] if m["days_remaining"] >= 0 else -m["days_remaining"],
-            m["provider"],
-            m["id"],
-        )
+    sort_key = lambda m: (
+        1 if m["days_remaining"] < 0 else 0,
+        m["days_remaining"] if m["days_remaining"] >= 0 else -m["days_remaining"],
+        m["provider"],
+        m["id"],
     )
+    models.sort(key=sort_key)
+    product_notices.sort(key=sort_key)
 
     urgency_counts = {"critical": 0, "soon": 0, "planned": 0, "retired": 0}
     platform_counts: dict[str, int] = {}
@@ -468,8 +517,27 @@ def normalize_deprecations(
         platform_counts[m["platform"]] = platform_counts.get(m["platform"], 0) + 1
         providers.add(m["provider"])
 
+    product_platform_counts: dict[str, int] = {}
+    for m in product_notices:
+        product_platform_counts[m["platform"]] = product_platform_counts.get(m["platform"], 0) + 1
+
     upcoming = [m for m in models if m["days_remaining"] >= 0]
     next_shut = upcoming[0] if upcoming else None
+    direct_upcoming = [m for m in upcoming if m["platform_slug"] == "direct"]
+    next_direct_shut = direct_upcoming[0] if direct_upcoming else None
+
+    def _shutdown_ref(entry: dict[str, Any] | None) -> dict[str, Any] | None:
+        if not entry:
+            return None
+        return {
+            "uid": entry["uid"],
+            "id": entry["id"],
+            "name": entry["name"],
+            "provider": entry["provider"],
+            "platform": entry["platform"],
+            "shutdown_date": entry["shutdown_date"],
+            "days_remaining": entry["days_remaining"],
+        }
 
     summary = {
         "updated_at": now_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -481,20 +549,11 @@ def normalize_deprecations(
         "provider_count": len(providers),
         "platform_count": len(platform_counts),
         "platform_counts": dict(sorted(platform_counts.items())),
+        "product_notices_count": len(product_notices),
+        "product_platform_counts": dict(sorted(product_platform_counts.items())),
         "multi_cloud_families_count": len(multi_cloud_groups),
-        "next_shutdown": (
-            {
-                "uid": next_shut["uid"],
-                "id": next_shut["id"],
-                "name": next_shut["name"],
-                "provider": next_shut["provider"],
-                "platform": next_shut["platform"],
-                "shutdown_date": next_shut["shutdown_date"],
-                "days_remaining": next_shut["days_remaining"],
-            }
-            if next_shut
-            else None
-        ),
+        "next_shutdown": _shutdown_ref(next_shut),
+        "next_direct_api_shutdown": _shutdown_ref(next_direct_shut),
         "sources_status": sources_status or {"litellm": True, "openrouter": True, "models_dev": True},
     }
 
@@ -502,4 +561,5 @@ def normalize_deprecations(
         "summary": summary,
         "multi_cloud_groups": multi_cloud_groups,
         "models": models,
+        "product_notices": product_notices,
     }

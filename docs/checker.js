@@ -37,6 +37,7 @@
 
     for (const m of models) {
       byId.set(m.id.toLowerCase(), m);
+      if (m.is_api === false) continue;
       const fam = (m.canonical_family || "").toLowerCase();
       if (fam) {
         if (!byFamily.has(fam)) byFamily.set(fam, []);

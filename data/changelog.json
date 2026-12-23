@@ -1,5 +1,235 @@
 [
   {
+    "date": "2026-12-23",
+    "updated_at": "2026-12-23T06:43:00Z",
+    "is_baseline": false,
+    "added": [
+      {
+        "uid": "azure::azure/gpt-image-2.6-flare",
+        "id": "azure/gpt-image-2.6-flare",
+        "name": "azure/gpt-image-2.6-flare",
+        "provider": "OpenAI",
+        "platform": "Azure OpenAI",
+        "shutdown_date": "2027-11-04"
+      },
+      {
+        "uid": "azure::azure/gpt-image-2.6-sunburst",
+        "id": "azure/gpt-image-2.6-sunburst",
+        "name": "azure/gpt-image-2.6-sunburst",
+        "provider": "OpenAI",
+        "platform": "Azure OpenAI",
+        "shutdown_date": "2027-11-04"
+      },
+      {
+        "uid": "openrouter::fireworks/ember-1",
+        "id": "fireworks/ember-1",
+        "name": "Fireworks: Ember-1",
+        "provider": "Fireworks",
+        "platform": "OpenRouter",
+        "shutdown_date": "2027-01-19"
+      },
+      {
+        "uid": "openrouter::qwen/qwen3.8-2.4t-a95b",
+        "id": "qwen/qwen3.8-2.4t-a95b",
+        "name": "Qwen: Qwen3.8 2.4T A95B",
+        "provider": "Qwen",
+        "platform": "OpenRouter",
+        "shutdown_date": "2027-01-19"
+      },
+      {
+        "uid": "openrouter::z-ai/glm-5.3:free",
+        "id": "z-ai/glm-5.3:free",
+        "name": "Z.ai: GLM 5.3 (free)",
+        "provider": "Z.ai",
+        "platform": "OpenRouter",
+        "shutdown_date": "2027-01-07"
+      },
+      {
+        "uid": "openrouter::~z-ai/glm-latest:free",
+        "id": "~z-ai/glm-latest:free",
+        "name": "Z.ai: GLM Latest (free)",
+        "provider": "~Z Ai",
+        "platform": "OpenRouter",
+        "shutdown_date": "2027-01-07"
+      }
+    ],
+    "removed": [],
+    "date_changes": [
+      {
+        "uid": "azure::azure/gpt-image-1-mini",
+        "id": "azure/gpt-image-1-mini",
+        "name": "azure/gpt-image-1-mini",
+        "provider": "OpenAI",
+        "platform": "Azure OpenAI",
+        "old_shutdown_date": "2027-04-07",
+        "new_shutdown_date": "2027-03-01",
+        "delta_days": -37,
+        "direction": "accelerated"
+      },
+      {
+        "uid": "azure::azure/gpt-image-1.5",
+        "id": "azure/gpt-image-1.5",
+        "name": "azure/gpt-image-1.5",
+        "provider": "OpenAI",
+        "platform": "Azure OpenAI",
+        "old_shutdown_date": "2027-06-16",
+        "new_shutdown_date": "2027-03-01",
+        "delta_days": -107,
+        "direction": "accelerated"
+      },
+      {
+        "uid": "azure::azure/gpt-image-1.5-2025-12-16",
+        "id": "azure/gpt-image-1.5-2025-12-16",
+        "name": "azure/gpt-image-1.5-2025-12-16",
+        "provider": "OpenAI",
+        "platform": "Azure OpenAI",
+        "old_shutdown_date": "2027-06-16",
+        "new_shutdown_date": "2027-03-01",
+        "delta_days": -107,
+        "direction": "accelerated"
+      },
+      {
+        "uid": "azure::azure/gpt-image-2",
+        "id": "azure/gpt-image-2",
+        "name": "azure/gpt-image-2",
+        "provider": "OpenAI",
+        "platform": "Azure OpenAI",
+        "old_shutdown_date": "2027-10-21",
+        "new_shutdown_date": "2027-03-01",
+        "delta_days": -234,
+        "direction": "accelerated"
+      },
+      {
+        "uid": "azure::azure/gpt-image-2-2026-04-21",
+        "id": "azure/gpt-image-2-2026-04-21",
+        "name": "azure/gpt-image-2-2026-04-21",
+        "provider": "OpenAI",
+        "platform": "Azure OpenAI",
+        "old_shutdown_date": "2027-10-21",
+        "new_shutdown_date": "2027-03-01",
+        "delta_days": -234,
+        "direction": "accelerated"
+      },
+      {
+        "uid": "azure::azure/high/1024-x-1024/gpt-image-1-mini",
+        "id": "azure/high/1024-x-1024/gpt-image-1-mini",
+        "name": "azure/high/1024-x-1024/gpt-image-1-mini",
+        "provider": "OpenAI",
+        "platform": "Azure OpenAI",
+        "old_shutdown_date": "2027-04-07",
+        "new_shutdown_date": "2027-03-01",
+        "delta_days": -37,
+        "direction": "accelerated"
+      },
+      {
+        "uid": "azure::azure/high/1024-x-1536/gpt-image-1-mini",
+        "id": "azure/high/1024-x-1536/gpt-image-1-mini",
+        "name": "azure/high/1024-x-1536/gpt-image-1-mini",
+        "provider": "OpenAI",
+        "platform": "Azure OpenAI",
+        "old_shutdown_date": "2027-04-07",
+        "new_shutdown_date": "2027-03-01",
+        "delta_days": -37,
+        "direction": "accelerated"
+      },
+      {
+        "uid": "azure::azure/high/1536-x-1024/gpt-image-1-mini",
+        "id": "azure/high/1536-x-1024/gpt-image-1-mini",
+        "name": "azure/high/1536-x-1024/gpt-image-1-mini",
+        "provider": "OpenAI",
+        "platform": "Azure OpenAI",
+        "old_shutdown_date": "2027-04-07",
+        "new_shutdown_date": "2027-03-01",
+        "delta_days": -37,
+        "direction": "accelerated"
+      },
+      {
+        "uid": "azure::azure/low/1024-x-1024/gpt-image-1-mini",
+        "id": "azure/low/1024-x-1024/gpt-image-1-mini",
+        "name": "azure/low/1024-x-1024/gpt-image-1-mini",
+        "provider": "OpenAI",
+        "platform": "Azure OpenAI",
+        "old_shutdown_date": "2027-04-07",
+        "new_shutdown_date": "2027-03-01",
+        "delta_days": -37,
+        "direction": "accelerated"
+      },
+      {
+        "uid": "azure::azure/low/1024-x-1536/gpt-image-1-mini",
+        "id": "azure/low/1024-x-1536/gpt-image-1-mini",
+        "name": "azure/low/1024-x-1536/gpt-image-1-mini",
+        "provider": "OpenAI",
+        "platform": "Azure OpenAI",
+        "old_shutdown_date": "2027-04-07",
+        "new_shutdown_date": "2027-03-01",
+        "delta_days": -37,
+        "direction": "accelerated"
+      },
+      {
+        "uid": "azure::azure/low/1536-x-1024/gpt-image-1-mini",
+        "id": "azure/low/1536-x-1024/gpt-image-1-mini",
+        "name": "azure/low/1536-x-1024/gpt-image-1-mini",
+        "provider": "OpenAI",
+        "platform": "Azure OpenAI",
+        "old_shutdown_date": "2027-04-07",
+        "new_shutdown_date": "2027-03-01",
+        "delta_days": -37,
+        "direction": "accelerated"
+      },
+      {
+        "uid": "azure::azure/medium/1024-x-1024/gpt-image-1-mini",
+        "id": "azure/medium/1024-x-1024/gpt-image-1-mini",
+        "name": "azure/medium/1024-x-1024/gpt-image-1-mini",
+        "provider": "OpenAI",
+        "platform": "Azure OpenAI",
+        "old_shutdown_date": "2027-04-07",
+        "new_shutdown_date": "2027-03-01",
+        "delta_days": -37,
+        "direction": "accelerated"
+      },
+      {
+        "uid": "azure::azure/medium/1024-x-1536/gpt-image-1-mini",
+        "id": "azure/medium/1024-x-1536/gpt-image-1-mini",
+        "name": "azure/medium/1024-x-1536/gpt-image-1-mini",
+        "provider": "OpenAI",
+        "platform": "Azure OpenAI",
+        "old_shutdown_date": "2027-04-07",
+        "new_shutdown_date": "2027-03-01",
+        "delta_days": -37,
+        "direction": "accelerated"
+      },
+      {
+        "uid": "azure::azure/medium/1536-x-1024/gpt-image-1-mini",
+        "id": "azure/medium/1536-x-1024/gpt-image-1-mini",
+        "name": "azure/medium/1536-x-1024/gpt-image-1-mini",
+        "provider": "OpenAI",
+        "platform": "Azure OpenAI",
+        "old_shutdown_date": "2027-04-07",
+        "new_shutdown_date": "2027-03-01",
+        "delta_days": -37,
+        "direction": "accelerated"
+      },
+      {
+        "uid": "azure::azure_ai/gpt-image-2",
+        "id": "azure_ai/gpt-image-2",
+        "name": "azure_ai/gpt-image-2",
+        "provider": "OpenAI",
+        "platform": "Azure AI",
+        "old_shutdown_date": "2027-10-21",
+        "new_shutdown_date": "2027-03-01",
+        "delta_days": -234,
+        "direction": "accelerated"
+      }
+    ],
+    "newly_retired": [],
+    "stats": {
+      "added_count": 6,
+      "removed_count": 0,
+      "date_changes_count": 15,
+      "newly_retired_count": 0
+    }
+  },
+  {
     "date": "2026-12-22",
     "updated_at": "2026-12-22T14:29:11Z",
     "is_baseline": false,

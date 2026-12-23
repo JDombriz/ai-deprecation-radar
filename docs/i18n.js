@@ -136,6 +136,8 @@
       btn_close: "Close",
       btn_download_md: "Download .md",
       btn_copy_md: "Copy Markdown",
+      non_api_optgroup: "Non-API Apps (Excluded from API ranking)",
+      non_api_tag: "Non-API",
     },
     es: {
       subtitle: "Índice diario de retiradas, fechas de cierre y migración multi-nube de modelos IA",
@@ -271,6 +273,8 @@
       btn_close: "Cerrar",
       btn_download_md: "Descargar .md",
       btn_copy_md: "Copiar Markdown",
+      non_api_optgroup: "Apps no-API (fuera del ranking API)",
+      non_api_tag: "No API",
     },
   };
 })();

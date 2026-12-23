@@ -35,6 +35,35 @@ def compute_diff(
     prev_map = {m["uid"]: m for m in previous_dataset["models"]}
     curr_map = {m["uid"]: m for m in current_dataset["models"]}
 
+    matched_uids = set(curr_map) & set(prev_map)
+    prev_only_uids = set(prev_map) - matched_uids
+    curr_only_uids = set(curr_map) - matched_uids
+
+    # Pair unique unmatched records sharing the same model id as platform reclassifications
+    prev_by_id: dict[str, list[str]] = {}
+    curr_by_id: dict[str, list[str]] = {}
+    for uid in prev_only_uids:
+        mid = prev_map[uid].get("id")
+        if mid:
+            prev_by_id.setdefault(mid, []).append(uid)
+    for uid in curr_only_uids:
+        mid = curr_map[uid].get("id")
+        if mid:
+            curr_by_id.setdefault(mid, []).append(uid)
+
+    reclassified_pairs: list[tuple[str, str]] = []
+    for mid, p_uids in prev_by_id.items():
+        c_uids = curr_by_id.get(mid) or []
+        if len(p_uids) == 1 and len(c_uids) == 1:
+            p_uid, c_uid = p_uids[0], c_uids[0]
+            reclassified_pairs.append((p_uid, c_uid))
+            prev_only_uids.discard(p_uid)
+            curr_only_uids.discard(c_uid)
+
+    product_notice_ids = {
+        m["id"] for m in (current_dataset.get("product_notices") or []) if m.get("id")
+    }
+
     added = [
         {
             "uid": curr_map[uid]["uid"],
@@ -44,7 +73,7 @@ def compute_diff(
             "platform": curr_map[uid]["platform"],
             "shutdown_date": curr_map[uid]["shutdown_date"],
         }
-        for uid in sorted(set(curr_map) - set(prev_map))
+        for uid in sorted(curr_only_uids)
     ]
 
     removed = [
@@ -56,15 +85,19 @@ def compute_diff(
             "platform": prev_map[uid]["platform"],
             "shutdown_date": prev_map[uid]["shutdown_date"],
         }
-        for uid in sorted(set(prev_map) - set(curr_map))
+        for uid in sorted(prev_only_uids)
+        if prev_map[uid].get("id") not in product_notice_ids
     ]
 
     date_changes: list[dict[str, Any]] = []
     newly_retired: list[dict[str, Any]] = []
 
-    for uid in sorted(set(curr_map) & set(prev_map)):
-        old_m = prev_map[uid]
-        new_m = curr_map[uid]
+    pairs_to_compare = [(uid, uid) for uid in sorted(matched_uids)] + sorted(
+        reclassified_pairs, key=lambda pair: pair[1]
+    )
+    for old_uid, new_uid in pairs_to_compare:
+        old_m = prev_map[old_uid]
+        new_m = curr_map[new_uid]
 
         old_shut = old_m.get("shutdown_date")
         new_shut = new_m.get("shutdown_date")
@@ -72,7 +105,7 @@ def compute_diff(
             delta_days = (date.fromisoformat(new_shut) - date.fromisoformat(old_shut)).days
             date_changes.append(
                 {
-                    "uid": uid,
+                    "uid": new_uid,
                     "id": new_m["id"],
                     "name": new_m["name"],
                     "provider": new_m["provider"],
@@ -87,7 +120,7 @@ def compute_diff(
         if old_m.get("urgency") != "retired" and new_m.get("urgency") == "retired":
             newly_retired.append(
                 {
-                    "uid": uid,
+                    "uid": new_uid,
                     "id": new_m["id"],
                     "name": new_m["name"],
                     "provider": new_m["provider"],
