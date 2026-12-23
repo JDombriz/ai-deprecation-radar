@@ -191,6 +191,40 @@ class TestNormalizeDeprecations(unittest.TestCase):
 
         self.assertEqual(res["summary"]["next_direct_api_shutdown"]["id"], "codestral/codestral-latest")
 
+    def test_filters_image_dim_duplicates_tilde_aliases_fixes_docs_and_prioritizes_primary_next_shutdown(self) -> None:
+        fixed_now = datetime(2026, 12, 23, 6, 30, tzinfo=timezone.utc)
+        litellm = {
+            "high/1024-x-1024/gpt-image-1.5": {"litellm_provider": "openai", "deprecation_date": "2026-12-01"},
+            "1024-x-1024/gpt-image-1.5": {"litellm_provider": "openai", "deprecation_date": "2026-12-01"},
+            "gpt-image-1.5": {"litellm_provider": "openai", "deprecation_date": "2026-12-01"},
+            "abliteration/abliterated-model-large": {"litellm_provider": "abliteration", "deprecation_date": "2026-12-24"},
+            "mistral/codestral-2508": {"litellm_provider": "mistral", "deprecation_date": "2026-12-31"},
+        }
+        openrouter = [
+            {"id": "~z-ai/glm-latest:free", "name": "GLM Latest", "expiration_date": "2026-12-25"},
+            {"id": "thinkingmachines/inkling-small", "name": "Inkling Small", "expiration_date": "2026-12-26"},
+        ]
+        curated = {
+            "official_docs": {
+                "mistralai": "https://docs.mistral.ai/getting-started/models/models_overview/",
+                "hosted": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
+                "openrouter": "https://openrouter.ai/models",
+            },
+            "replacements": [],
+            "curated_entries": [],
+        }
+        res = normalize_deprecations(litellm_catalog=litellm, openrouter_models=openrouter, models_dev={}, curated=curated, now=fixed_now)
+        by_id = {m["id"]: m for m in res["models"]}
+
+        self.assertNotIn("high/1024-x-1024/gpt-image-1.5", by_id)
+        self.assertNotIn("1024-x-1024/gpt-image-1.5", by_id)
+        self.assertNotIn("~z-ai/glm-latest:free", by_id)
+        self.assertIn("gpt-image-1.5", by_id)
+        self.assertIn("docs.mistral.ai", by_id["mistral/codestral-2508"]["official_docs_url"])
+        self.assertNotIn("openrouter.ai", by_id["abliteration/abliterated-model-large"]["official_docs_url"])
+        self.assertEqual(res["summary"]["next_shutdown"]["id"], "thinkingmachines/inkling-small")
+        self.assertEqual(res["summary"]["next_direct_api_shutdown"]["id"], "mistral/codestral-2508")
+
 
 class TestDiffEngine(unittest.TestCase):
     def test_diff_date_changes_same_day_merge_and_truncation(self) -> None:

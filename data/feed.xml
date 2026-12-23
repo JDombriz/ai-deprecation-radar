@@ -4,16 +4,16 @@
     <title>AI Deprecation Radar</title>
     <link>https://jdombriz.github.io/ai-deprecation-radar/</link>
     <description>Upcoming AI model deprecations and retirements across providers and clouds.</description>
-    <lastBuildDate>2026-12-23T06:43:00Z</lastBuildDate>
+    <lastBuildDate>2026-12-23T06:57:13Z</lastBuildDate>
     <item>
       <title>[CRITICAL] Abliteration (Hosted / 3rd-Party): abliteration/abliterated-model-large — 2026-12-24</title>
-      <link>https://openrouter.ai/models</link>
+      <link>https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json</link>
       <guid isPermaLink="false">hosted::abliteration/abliterated-model-large::2026-12-24</guid>
       <description>Shutdown: 2026-12-24 (1 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
     </item>
     <item>
       <title>[CRITICAL] Crusoe (Crusoe Cloud): crusoe/zai-org/GLM-5.3 — 2026-12-24</title>
-      <link>https://openrouter.ai/models</link>
+      <link>https://docs.crusoecloud.com/</link>
       <guid isPermaLink="false">crusoe::crusoe/zai-org/GLM-5.3::2026-12-24</guid>
       <description>Shutdown: 2026-12-24 (1 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
     </item>
@@ -25,25 +25,25 @@
     </item>
     <item>
       <title>[CRITICAL] Fal Ai (fal.ai): fal_ai/decart/lucy-2-5/realtime — 2026-12-27</title>
-      <link>https://openrouter.ai/models</link>
+      <link>https://fal.ai/models</link>
       <guid isPermaLink="false">fal_ai::fal_ai/decart/lucy-2-5/realtime::2026-12-27</guid>
       <description>Shutdown: 2026-12-27 (4 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
     </item>
     <item>
       <title>[CRITICAL] Fal Ai (fal.ai): fal_ai/decart/lucy-2-6/realtime — 2026-12-27</title>
-      <link>https://openrouter.ai/models</link>
+      <link>https://fal.ai/models</link>
       <guid isPermaLink="false">fal_ai::fal_ai/decart/lucy-2-6/realtime::2026-12-27</guid>
       <description>Shutdown: 2026-12-27 (4 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
     </item>
     <item>
       <title>[CRITICAL] Fal Ai (fal.ai): fal_ai/decart/lucy-restyle — 2026-12-27</title>
-      <link>https://openrouter.ai/models</link>
+      <link>https://fal.ai/models</link>
       <guid isPermaLink="false">fal_ai::fal_ai/decart/lucy-restyle::2026-12-27</guid>
       <description>Shutdown: 2026-12-27 (4 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
     </item>
     <item>
       <title>[CRITICAL] Fal Ai (fal.ai): fal_ai/decart/lucy2-vton/realtime — 2026-12-27</title>
-      <link>https://openrouter.ai/models</link>
+      <link>https://fal.ai/models</link>
       <guid isPermaLink="false">fal_ai::fal_ai/decart/lucy2-vton/realtime::2026-12-27</guid>
       <description>Shutdown: 2026-12-27 (4 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
     </item>
@@ -55,7 +55,7 @@
     </item>
     <item>
       <title>[CRITICAL] Friendliai (FriendliAI): friendliai/zai-org/GLM-5.2 — 2026-12-28</title>
-      <link>https://openrouter.ai/models</link>
+      <link>https://friendli.ai/docs/guides/serverless_endpoints/models</link>
       <guid isPermaLink="false">friendliai::friendliai/zai-org/GLM-5.2::2026-12-28</guid>
       <description>Shutdown: 2026-12-28 (5 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
     </item>
@@ -91,31 +91,31 @@
     </item>
     <item>
       <title>[CRITICAL] Mistral (Direct API): codestral/codestral-latest — 2026-12-31</title>
-      <link>https://openrouter.ai/models</link>
+      <link>https://docs.mistral.ai/getting-started/models/models_overview/</link>
       <guid isPermaLink="false">direct::codestral/codestral-latest::2026-12-31</guid>
       <description>Shutdown: 2026-12-31 (8 days remaining). Recommended replacement: codestral-latest / devstral-latest. Point to the latest Codestral or Devstral release for code completion and agentic coding.</description>
     </item>
     <item>
       <title>[CRITICAL] Mistral (Direct API): mistral/codestral-2508 — 2026-12-31</title>
-      <link>https://openrouter.ai/models</link>
+      <link>https://docs.mistral.ai/getting-started/models/models_overview/</link>
       <guid isPermaLink="false">direct::mistral/codestral-2508::2026-12-31</guid>
       <description>Shutdown: 2026-12-31 (8 days remaining). Recommended replacement: codestral-latest / devstral-latest. Point to the latest Codestral or Devstral release for code completion and agentic coding.</description>
     </item>
     <item>
       <title>[CRITICAL] Mistral (Direct API): mistral/codestral-latest — 2026-12-31</title>
-      <link>https://openrouter.ai/models</link>
+      <link>https://docs.mistral.ai/getting-started/models/models_overview/</link>
       <guid isPermaLink="false">direct::mistral/codestral-latest::2026-12-31</guid>
       <description>Shutdown: 2026-12-31 (8 days remaining). Recommended replacement: codestral-latest / devstral-latest. Point to the latest Codestral or Devstral release for code completion and agentic coding.</description>
     </item>
     <item>
       <title>[CRITICAL] Mistral (Direct API): mistral/mistral-code-fim-latest — 2026-12-31</title>
-      <link>https://openrouter.ai/models</link>
+      <link>https://docs.mistral.ai/getting-started/models/models_overview/</link>
       <guid isPermaLink="false">direct::mistral/mistral-code-fim-latest::2026-12-31</guid>
       <description>Shutdown: 2026-12-31 (8 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
     </item>
     <item>
       <title>[CRITICAL] Mistral (Direct API): mistral/mistral-code-latest — 2026-12-31</title>
-      <link>https://openrouter.ai/models</link>
+      <link>https://docs.mistral.ai/getting-started/models/models_overview/</link>
       <guid isPermaLink="false">direct::mistral/mistral-code-latest::2026-12-31</guid>
       <description>Shutdown: 2026-12-31 (8 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
     </item>
@@ -133,55 +133,55 @@
     </item>
     <item>
       <title>[CRITICAL] Mistral (Direct API): text-completion-codestral/codestral-latest — 2026-12-31</title>
-      <link>https://openrouter.ai/models</link>
+      <link>https://docs.mistral.ai/getting-started/models/models_overview/</link>
       <guid isPermaLink="false">direct::text-completion-codestral/codestral-latest::2026-12-31</guid>
       <description>Shutdown: 2026-12-31 (8 days remaining). Recommended replacement: codestral-latest / devstral-latest. Point to the latest Codestral or Devstral release for code completion and agentic coding.</description>
     </item>
     <item>
       <title>[CRITICAL] Fal Ai (fal.ai): fal_ai/fal-ai/creatify/aurora — 2027-01-03</title>
-      <link>https://openrouter.ai/models</link>
+      <link>https://fal.ai/models</link>
       <guid isPermaLink="false">fal_ai::fal_ai/fal-ai/creatify/aurora::2027-01-03</guid>
       <description>Shutdown: 2027-01-03 (11 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
     </item>
     <item>
       <title>[CRITICAL] Fal Ai (fal.ai): fal_ai/fal-ai/krea-wan-14b/text-to-video — 2027-01-04</title>
-      <link>https://openrouter.ai/models</link>
+      <link>https://fal.ai/models</link>
       <guid isPermaLink="false">fal_ai::fal_ai/fal-ai/krea-wan-14b/text-to-video::2027-01-04</guid>
       <description>Shutdown: 2027-01-04 (12 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
     </item>
     <item>
       <title>[CRITICAL] Fal Ai (fal.ai): fal_ai/fal-ai/krea-wan-14b/video-to-video — 2027-01-04</title>
-      <link>https://openrouter.ai/models</link>
+      <link>https://fal.ai/models</link>
       <guid isPermaLink="false">fal_ai::fal_ai/fal-ai/krea-wan-14b/video-to-video::2027-01-04</guid>
       <description>Shutdown: 2027-01-04 (12 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
     </item>
     <item>
       <title>[CRITICAL] Fal Ai (fal.ai): fal_ai/fal-ai/wan-22-vace-fun-a14b/depth — 2027-01-04</title>
-      <link>https://openrouter.ai/models</link>
+      <link>https://fal.ai/models</link>
       <guid isPermaLink="false">fal_ai::fal_ai/fal-ai/wan-22-vace-fun-a14b/depth::2027-01-04</guid>
       <description>Shutdown: 2027-01-04 (12 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
     </item>
     <item>
       <title>[CRITICAL] Fal Ai (fal.ai): fal_ai/fal-ai/wan-22-vace-fun-a14b/inpainting — 2027-01-04</title>
-      <link>https://openrouter.ai/models</link>
+      <link>https://fal.ai/models</link>
       <guid isPermaLink="false">fal_ai::fal_ai/fal-ai/wan-22-vace-fun-a14b/inpainting::2027-01-04</guid>
       <description>Shutdown: 2027-01-04 (12 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
     </item>
     <item>
       <title>[CRITICAL] Fal Ai (fal.ai): fal_ai/fal-ai/wan-22-vace-fun-a14b/outpainting — 2027-01-04</title>
-      <link>https://openrouter.ai/models</link>
+      <link>https://fal.ai/models</link>
       <guid isPermaLink="false">fal_ai::fal_ai/fal-ai/wan-22-vace-fun-a14b/outpainting::2027-01-04</guid>
       <description>Shutdown: 2027-01-04 (12 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
     </item>
     <item>
       <title>[CRITICAL] Fal Ai (fal.ai): fal_ai/fal-ai/wan-22-vace-fun-a14b/reframe — 2027-01-04</title>
-      <link>https://openrouter.ai/models</link>
+      <link>https://fal.ai/models</link>
       <guid isPermaLink="false">fal_ai::fal_ai/fal-ai/wan-22-vace-fun-a14b/reframe::2027-01-04</guid>
       <description>Shutdown: 2027-01-04 (12 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
     </item>
     <item>
       <title>[CRITICAL] Fal Ai (fal.ai): fal_ai/fal-ai/wan-i2v-lora — 2027-01-04</title>
-      <link>https://openrouter.ai/models</link>
+      <link>https://fal.ai/models</link>
       <guid isPermaLink="false">fal_ai::fal_ai/fal-ai/wan-i2v-lora::2027-01-04</guid>
       <description>Shutdown: 2027-01-04 (12 days remaining). Recommended replacement: Check provider docs for current GA successor. Verify active successor model and API compatibility in provider documentation.</description>
     </item>

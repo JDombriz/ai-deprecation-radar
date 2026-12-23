@@ -90,6 +90,8 @@ PLATFORM_MAP: dict[str, tuple[str, str]] = {
 
 _DATE_RE = re.compile(r"(\d{4}-\d{2}-\d{2})")
 _VERSION_SUFFIX_RE = re.compile(r"(-v\d+:\d+|:\d+|@default)$")
+_IMAGE_DIM_KEY_RE = re.compile(r"^(?:(?:low|medium|high|standard|hd)/)?\d+-x-\d+/")
+PRIMARY_API_PLATFORM_SLUGS: set[str] = {"direct", "bedrock", "azure", "vertex", "openrouter"}
 
 
 def load_curated_migrations(path: Path | None = None) -> dict[str, Any]:
@@ -254,7 +256,12 @@ def _official_docs_url(provider_slug: str, platform_slug: str, curated: dict[str
         return str(docs[platform_slug])
     if provider_slug in docs:
         return str(docs[provider_slug])
-    return str(docs.get("openrouter") or "https://openrouter.ai/models")
+    if platform_slug == "openrouter":
+        return str(docs.get("openrouter") or "https://openrouter.ai/models")
+    return str(
+        docs.get("hosted")
+        or "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json"
+    )
 
 
 def _index_models_dev(models_dev: dict[str, Any] | None) -> dict[str, dict[str, Any]]:
@@ -425,6 +432,8 @@ def normalize_deprecations(
     for raw_id, info in (litellm_catalog or {}).items():
         if raw_id == "sample_spec" or not isinstance(info, dict):
             continue
+        if _IMAGE_DIM_KEY_RE.match(raw_id):
+            continue
         dep_dt = parse_iso_date(info.get("deprecation_date"))
         if not dep_dt:
             continue
@@ -451,7 +460,7 @@ def normalize_deprecations(
         if not isinstance(raw, dict):
             continue
         mid = str(raw.get("id") or "").strip()
-        if not mid:
+        if not mid or mid.startswith("~"):
             continue
         exp_dt = parse_iso_date(raw.get("expiration_date") or raw.get("expirationDate"))
         if not exp_dt:
@@ -522,7 +531,8 @@ def normalize_deprecations(
         product_platform_counts[m["platform"]] = product_platform_counts.get(m["platform"], 0) + 1
 
     upcoming = [m for m in models if m["days_remaining"] >= 0]
-    next_shut = upcoming[0] if upcoming else None
+    primary_upcoming = [m for m in upcoming if m["platform_slug"] in PRIMARY_API_PLATFORM_SLUGS]
+    next_shut = primary_upcoming[0] if primary_upcoming else (upcoming[0] if upcoming else None)
     direct_upcoming = [m for m in upcoming if m["platform_slug"] == "direct"]
     next_direct_shut = direct_upcoming[0] if direct_upcoming else None
 

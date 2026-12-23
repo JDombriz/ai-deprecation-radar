@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import date
 from typing import Any
 
@@ -87,6 +88,8 @@ def compute_diff(
         }
         for uid in sorted(prev_only_uids)
         if prev_map[uid].get("id") not in product_notice_ids
+        and not str(prev_map[uid].get("id") or "").startswith("~")
+        and not re.match(r"^(?:(?:low|medium|high|standard|hd)/)?\d+-x-\d+/", str(prev_map[uid].get("id") or ""))
     ]
 
     date_changes: list[dict[str, Any]] = []
