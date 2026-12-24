@@ -1,5 +1,83 @@
 [
   {
+    "date": "2026-12-24",
+    "updated_at": "2026-12-24T14:14:43Z",
+    "is_baseline": false,
+    "added": [
+      {
+        "uid": "hosted::coralbricks/glm-5.3",
+        "id": "coralbricks/glm-5.3",
+        "name": "coralbricks/glm-5.3",
+        "provider": "Coralbricks",
+        "platform": "Hosted / 3rd-Party",
+        "shutdown_date": "2026-10-18"
+      },
+      {
+        "uid": "hosted::coralbricks/glm-5.3-fast",
+        "id": "coralbricks/glm-5.3-fast",
+        "name": "coralbricks/glm-5.3-fast",
+        "provider": "Coralbricks",
+        "platform": "Hosted / 3rd-Party",
+        "shutdown_date": "2026-10-18"
+      },
+      {
+        "uid": "hosted::coralbricks/glm-5.3-fp4",
+        "id": "coralbricks/glm-5.3-fp4",
+        "name": "coralbricks/glm-5.3-fp4",
+        "provider": "Coralbricks",
+        "platform": "Hosted / 3rd-Party",
+        "shutdown_date": "2026-10-18"
+      }
+    ],
+    "removed": [
+      {
+        "uid": "openrouter::thinkingmachines/inkling-small",
+        "id": "thinkingmachines/inkling-small",
+        "name": "Thinking Machines: Inkling Small",
+        "provider": "Thinkingmachines",
+        "platform": "OpenRouter",
+        "shutdown_date": "2026-12-24"
+      },
+      {
+        "uid": "openrouter::z-ai/glm-5.3:free",
+        "id": "z-ai/glm-5.3:free",
+        "name": "Z.ai: GLM 5.3 (free)",
+        "provider": "Z.ai",
+        "platform": "OpenRouter",
+        "shutdown_date": "2027-01-07"
+      }
+    ],
+    "date_changes": [
+      {
+        "uid": "hosted::coreweave/deepseek-ai/DeepSeek-V3.1",
+        "id": "coreweave/deepseek-ai/DeepSeek-V3.1",
+        "name": "coreweave/deepseek-ai/DeepSeek-V3.1",
+        "provider": "DeepSeek",
+        "platform": "Hosted / 3rd-Party",
+        "old_shutdown_date": "2027-01-11",
+        "new_shutdown_date": "2026-12-21",
+        "delta_days": -21,
+        "direction": "accelerated"
+      }
+    ],
+    "newly_retired": [
+      {
+        "uid": "hosted::coreweave/deepseek-ai/DeepSeek-V3.1",
+        "id": "coreweave/deepseek-ai/DeepSeek-V3.1",
+        "name": "coreweave/deepseek-ai/DeepSeek-V3.1",
+        "provider": "DeepSeek",
+        "platform": "Hosted / 3rd-Party",
+        "shutdown_date": "2026-12-21"
+      }
+    ],
+    "stats": {
+      "added_count": 3,
+      "removed_count": 2,
+      "date_changes_count": 1,
+      "newly_retired_count": 1
+    }
+  },
+  {
     "date": "2026-12-23",
     "updated_at": "2026-12-23T14:12:49Z",
     "is_baseline": false,
